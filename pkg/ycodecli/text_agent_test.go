@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"strings"
@@ -18,7 +19,21 @@ import (
 func TestTextAgentYcodeAndGenie(t *testing.T) {
 	for _, name := range []string{"agent.yaml", "genie/agent.yaml"} {
 		t.Run(name, func(t *testing.T) {
-			t.Setenv("HOME", t.TempDir())
+			home := t.TempDir()
+			t.Setenv("HOME", home)
+			// HOME is a TempDir, so a Go build inside the test puts its default
+			// module cache there, and module files are read-only: TempDir's
+			// RemoveAll then fails (unlinkat: permission denied). This cleanup is
+			// registered after the TempDir, so it runs first and makes the tree
+			// writable.
+			t.Cleanup(func() {
+				_ = filepath.WalkDir(home, func(p string, d fs.DirEntry, err error) error {
+					if err == nil {
+						_ = os.Chmod(p, 0o755)
+					}
+					return nil
+				})
+			})
 			t.Setenv("BASHY_HOME", t.TempDir())
 			meter := filepath.Join(t.TempDir(), "meter.json")
 			defer llmbudget.SetDefault(llmbudget.New(llmbudget.Config{StatePath: meter}))()
