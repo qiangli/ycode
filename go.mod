@@ -307,11 +307,11 @@ require (
 	github.com/prometheus/procfs v0.20.1 // indirect
 	github.com/prometheus/statsd_exporter v0.29.0 // indirect
 	github.com/qiangli/gfy v0.0.0-20261121101804-aab4f6fad5be // indirect
-	github.com/qiangli/yoke/external/otel v0.0.0-20261129102048-f2b81755997d // indirect
-	github.com/qiangli/yoke/pkg/core v0.0.0-20261129102048-f2b81755997d // indirect
-	github.com/qiangli/yoke/pkg/llmgw v0.0.0-20261129102048-f2b81755997d // indirect
-	github.com/qiangli/yoke/pkg/oci v0.0.0-20261129102048-f2b81755997d // indirect
-	github.com/qiangli/yoke/pkg/provider v0.0.0-20261129102048-f2b81755997d // indirect
+	github.com/qiangli/yoke/external/otel v0.0.0-20261201012551-83e3deabbbb4 // indirect
+	github.com/qiangli/yoke/pkg/core v0.0.0-20261201012551-83e3deabbbb4 // indirect
+	github.com/qiangli/yoke/pkg/llmgw v0.0.0-20261201012551-83e3deabbbb4 // indirect
+	github.com/qiangli/yoke/pkg/oci v0.0.0-20261201012551-83e3deabbbb4 // indirect
+	github.com/qiangli/yoke/pkg/provider v0.0.0-20261201012551-83e3deabbbb4 // indirect
 	github.com/quic-go/qpack v0.6.0 // indirect
 	github.com/quic-go/quic-go v0.60.0 // indirect
 	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
