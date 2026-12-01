@@ -49,7 +49,7 @@ require (
 	github.com/atotto/clipboard v0.1.4 // indirect
 	github.com/aymanbagabas/go-pty v0.2.3 // indirect
 	github.com/bahlo/generic-list-go v0.2.0 // indirect
-	github.com/bashsharp/bashsharp v0.0.0-20261129101443-4e6f132f11c1 // indirect
+	github.com/bashsharp/bashsharp v0.0.0-20261201012858-0f03da9f304b // indirect
 	github.com/benhoyt/goawk v1.31.0 // indirect
 	github.com/beorn7/perks v1.0.1 // indirect
 	github.com/bits-and-blooms/bitset v1.24.6 // indirect
@@ -479,12 +479,12 @@ require (
 	github.com/nats-io/nats.go v1.50.0
 	github.com/philippgille/chromem-go v0.7.0
 	github.com/qiangli/aperio v0.0.0-20260506091308-bb748c16502c
-	github.com/qiangli/bash v0.0.0-20261122134408-5c52281f7136
+	github.com/qiangli/bash v0.0.0-20261201012621-1e0f072dcd43
 	github.com/qiangli/bashy v1.0.0-rc.9-dev.0.20261129130007-39fa0a34b0c4
 	github.com/qiangli/bonsai v0.0.0-20261123172747-32d78887eb27
 	github.com/qiangli/coreutils v0.0.0-20261126163007-96e079612fa5
 	github.com/qiangli/ycode/examples/genie v0.0.0
-	github.com/qiangli/yoke v0.0.0-20261129102048-f2b81755997d
+	github.com/qiangli/yoke v0.0.0-20261201171538-ef6633863a87
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.0.10
 	go.etcd.io/bbolt v1.5.0
