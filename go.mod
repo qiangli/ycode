@@ -37,6 +37,7 @@ require (
 	github.com/ProtonMail/go-crypto v1.4.1 // indirect
 	github.com/RoaringBitmap/roaring/v2 v2.16.0 // indirect
 	github.com/VividCortex/ewma v1.2.0 // indirect
+	github.com/a2aproject/a2a-go/v2 v2.3.1 // indirect
 	github.com/acarl005/stripansi v0.0.0-20180116102854-5a71ef0e047d // indirect
 	github.com/aead/serpent v0.0.0-20160714141033-fba169763ea6 // indirect
 	github.com/agnivade/levenshtein v1.2.1 // indirect
@@ -307,11 +308,11 @@ require (
 	github.com/prometheus/procfs v0.20.1 // indirect
 	github.com/prometheus/statsd_exporter v0.29.0 // indirect
 	github.com/qiangli/gfy v0.0.0-20261121101804-aab4f6fad5be // indirect
-	github.com/qiangli/yoke/external/otel v0.0.0-20261202181053-96aeb1db74f3 // indirect
-	github.com/qiangli/yoke/pkg/core v0.0.0-20261202181053-96aeb1db74f3 // indirect
-	github.com/qiangli/yoke/pkg/llmgw v0.0.0-20261202181053-96aeb1db74f3 // indirect
-	github.com/qiangli/yoke/pkg/oci v0.0.0-20261202181053-96aeb1db74f3 // indirect
-	github.com/qiangli/yoke/pkg/provider v0.0.0-20261202181053-96aeb1db74f3 // indirect
+	github.com/qiangli/yoke/external/otel v0.0.0-20261203164910-401451f50517 // indirect
+	github.com/qiangli/yoke/pkg/core v0.0.0-20261203164910-401451f50517 // indirect
+	github.com/qiangli/yoke/pkg/llmgw v0.0.0-20261203164910-401451f50517 // indirect
+	github.com/qiangli/yoke/pkg/oci v0.0.0-20261203164910-401451f50517 // indirect
+	github.com/qiangli/yoke/pkg/provider v0.0.0-20261203164910-401451f50517 // indirect
 	github.com/quic-go/qpack v0.6.0 // indirect
 	github.com/quic-go/quic-go v0.60.0 // indirect
 	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
