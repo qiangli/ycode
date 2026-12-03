@@ -605,8 +605,8 @@ github.com/aymanbagabas/go-udiff v0.4.1 h1:OEIrQ8maEeDBXQDoGCbbTTXYJMYRCRO1fnodZ
 github.com/aymanbagabas/go-udiff v0.4.1/go.mod h1:0L9PGwj20lrtmEMeyw4WKJ/TMyDtvAoK9bf2u/mNo3w=
 github.com/bahlo/generic-list-go v0.2.0 h1:5sz/EEAK+ls5wF+NeqDpk5+iNdMDXrh3z3nPnH1Wvgk=
 github.com/bahlo/generic-list-go v0.2.0/go.mod h1:2KvAjgMlE5NNynlg/5iLrrCCZ2+5xWbdbCW3pNTGyYg=
-github.com/bashsharp/bashsharp v0.0.0-20261201012858-0f03da9f304b h1:HfzVUO38CbhS2gk6f5fMZRYbWRTVTGIqsH2RypxhMEU=
-github.com/bashsharp/bashsharp v0.0.0-20261201012858-0f03da9f304b/go.mod h1:YUaE3GTi7kirWA1K/JQYrYbnVm9lzvxIUPzOZiBxg60=
+github.com/bashsharp/bashsharp v0.0.0-20261203175724-3728f3831973 h1:8MPyOYa2p0rp0EBe5NW3EE/FaFa0oKoN3hjhsGagGjY=
+github.com/bashsharp/bashsharp v0.0.0-20261203175724-3728f3831973/go.mod h1:10hmw/ksk7yT25lHi3IlEYLbDURz/AkcERr7Ad+Smlc=
 github.com/bazelbuild/rules_go v0.49.0/go.mod h1:Dhcz716Kqg1RHNWos+N6MlXNkjNP2EwZQ0LukRKJfMs=
 github.com/beorn7/perks v0.0.0-20180321164747-3a771d992973/go.mod h1:Dwedo/Wpr24TaqPxmxbtue+5NUziq4I4S80YR8gNf3Q=
 github.com/beorn7/perks v1.0.0/go.mod h1:KWe93zE9D1o94FZ5RNwFwVgaQK1VOXiVxmqh+CedLV8=
