@@ -282,3 +282,5 @@ replace github.com/ugorji/go v1.1.4 => github.com/ugorji/go v1.2.14
 replace github.com/hashicorp/yamux => github.com/qiangli/yamux v0.1.0
 
 replace github.com/libp2p/go-yamux/v5 => github.com/qiangli/yamux/v5 v5.0.0
+
+replace github.com/qiangli/yoke/pkg/oci => github.com/qiangli/yoke/pkg/oci v0.0.0-20261204191306-b366e981a07a

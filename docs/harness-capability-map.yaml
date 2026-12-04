@@ -39,8 +39,8 @@ capabilities:
     owner: sibling-api:bashy.pkg.runner
     entrypoints: ["../bashy/pkg/runner/runner.go#func Preflight", "../bashy/pkg/runner/runner.go#func Run"]
   - id: durable-shell-jobs
-    owner: sibling-api:bashy.pkg.harnessrunner
-    entrypoints: ["../bashy/pkg/harnessrunner/manager.go#func (m *Manager) Start", "../bashy/pkg/harnessrunner/manager.go#func (m *Manager) Poll", "../bashy/pkg/harnessrunner/manager.go#func (m *Manager) Signal", "../bashy/pkg/harnessrunner/manager.go#func (m *Manager) Cancel"]
+    owner: mechanism:pkg.harnessrunner
+    entrypoints: ["pkg/harnessrunner/manager.go#func (m *Manager) Start", "pkg/harnessrunner/manager.go#func (m *Manager) Poll", "pkg/harnessrunner/manager.go#func (m *Manager) Signal", "pkg/harnessrunner/manager.go#func (m *Manager) Cancel"]
   - id: shell-language-and-process-runtime
     owner: sibling-api:sh.interp.Runner
     entrypoints: ["../sh/interp/api.go#type Runner struct"]
