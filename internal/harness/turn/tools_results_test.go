@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/qiangli/bashy/pkg/harnessrunner"
+	"github.com/qiangli/ycode/pkg/harnessrunner"
 	"github.com/qiangli/ycode/internal/harness/message"
 	"github.com/qiangli/ycode/internal/harness/pipeline"
 )

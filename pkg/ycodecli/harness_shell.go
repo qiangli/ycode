@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	harnessrunner "github.com/qiangli/bashy/pkg/harnessrunner"
+	harnessrunner "github.com/qiangli/ycode/pkg/harnessrunner"
 
 	harnessbashy "github.com/qiangli/ycode/internal/harness/bashy"
 	harnesscli "github.com/qiangli/ycode/internal/harness/cli"

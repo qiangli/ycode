@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	harnessrunner "github.com/qiangli/bashy/pkg/harnessrunner"
+	harnessrunner "github.com/qiangli/ycode/pkg/harnessrunner"
 )
 
 func testExecutorWithNames(t *testing.T, names []string) *Executor {
