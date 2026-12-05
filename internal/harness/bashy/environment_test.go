@@ -3,6 +3,7 @@ package bashy
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	harnessrunner "github.com/qiangli/ycode/pkg/harnessrunner"
@@ -148,10 +149,32 @@ func TestEnvironmentCarriesGeniesAgentIdentity(t *testing.T) {
 	}
 }
 
-func TestEnvironmentAddsNoAgentIdentityOutsideGenie(t *testing.T) {
-	t.Setenv("BASHY_AGENT", "someone")
-	executor := testExecutorWithNames(t, []string{"BASHY_AGENT", "PATH"})
-	if got, ok := envValue(executor.environment(), "BASHY_AGENT"); ok {
-		t.Fatalf("a non-genie harness forwarded BASHY_AGENT=%q", got)
+func TestEnvironmentAlwaysSetsOneAgentIdentity(t *testing.T) {
+	// Any bashy-executing harness: its process's identity, else "ycode".
+	t.Setenv("BASHY_AGENT", "")
+	executor := testExecutorWithNames(t, []string{"PATH"})
+	if got, ok := envValue(executor.environment(), "BASHY_AGENT"); !ok || got != "ycode" {
+		t.Fatalf("non-genie harness BASHY_AGENT = %q, %v; want ycode", got, ok)
+	}
+	// Identity variables named in a config are never forwarded, in any case,
+	// and cannot override the one BASHY_AGENT (Sprint 791 K8 F2).
+	t.Setenv("BASHY_AGENT", "owner-genie")
+	t.Setenv("BASHY_INSTANCE", "1b48ac73-a409-4eea-8251-b250bb6472ad")
+	t.Setenv("BASHY_PRINCIPAL", "dhnt:agent/other")
+	t.Setenv("BASHY_AGENT_ID", "other")
+	t.Setenv("WEAVE_AGENT", "other")
+	t.Setenv("CLAUDECODE", "1")
+	names := []string{"BASHY_DELEGATE_CALLER", "bashy_agent", "BASHY_INSTANCE", "bashy_principal",
+		"BASHY_AGENT_ID", "WEAVE_AGENT", "CLAUDECODE", "PATH"}
+	vars := testExecutorWithNames(t, names).environment()
+	for _, v := range vars {
+		switch strings.ToUpper(v.Name) {
+		case "BASHY_INSTANCE", "BASHY_PRINCIPAL", "BASHY_AGENT_ID", "WEAVE_AGENT", "CLAUDECODE":
+			t.Fatalf("identity variable %s forwarded: %+v", v.Name, v)
+		case "BASHY_AGENT":
+			if v.Name != "BASHY_AGENT" || v.Value != "owner-genie" {
+				t.Fatalf("BASHY_AGENT entry %+v, want exactly BASHY_AGENT=owner-genie", v)
+			}
+		}
 	}
 }

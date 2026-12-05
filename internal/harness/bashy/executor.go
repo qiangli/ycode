@@ -18,6 +18,7 @@ import (
 	"time"
 
 	harnessrunner "github.com/qiangli/ycode/pkg/harnessrunner"
+	"github.com/qiangli/yoke/pkg/fleet"
 
 	"github.com/qiangli/ycode/internal/harness/event"
 	"github.com/qiangli/ycode/internal/harness/spec"
@@ -355,13 +356,30 @@ const (
 
 var quietDefaults = map[string]string{"BASHY_HINTS": "off", "BASHY_ADVISOR": "off", "BASHY_TELEMETRY_QUIET": "1"}
 
+// identityEnv reports a variable that names who the caller is; a harness
+// config may not forward or override one (compared without regard to case,
+// as Windows environments are).
+func identityEnv(name string) bool {
+	upper := strings.ToUpper(strings.TrimSpace(name))
+	switch upper {
+	case agentEnv, "BASHY_AGENT_ID", "WEAVE_AGENT", "BASHY_INSTANCE", "BASHY_INSTANCE_UUID", "BASHY_PRINCIPAL":
+		return true
+	}
+	for _, marker := range fleet.MarkerEnvs() {
+		if upper == strings.ToUpper(marker) {
+			return true
+		}
+	}
+	return false
+}
+
 func (e *Executor) environment() []harnessrunner.EnvironmentVariable {
 	names := append([]string(nil), e.config.Environment.Names...)
 	sort.Strings(names)
 	result := make([]harnessrunner.EnvironmentVariable, 0, len(names)+1)
 	seen := make(map[string]bool, len(names)+1)
 	for _, name := range names {
-		if name == "" || seen[name] || name == "BASHY_AGENTIC" || name == agentEnv {
+		if name == "" || seen[name] || name == "BASHY_AGENTIC" || identityEnv(name) {
 			continue
 		}
 		seen[name] = true
@@ -376,17 +394,19 @@ func (e *Executor) environment() []harnessrunner.EnvironmentVariable {
 		}
 	}
 	result = append(result, harnessrunner.EnvironmentVariable{Name: "BASHY_AGENTIC", ValueRef: "harness://agentic", Value: "1"})
-	if seen[delegateCallerEnv] {
-		// The tool shell is genie acting: it carries genie's own agent
-		// identity (its process's BASHY_AGENT, else "genie"), never one it
-		// inherited and never none. Without it a tool call that decides an
-		// approval reads as the person (Sprint 791).
-		agent := strings.TrimSpace(os.Getenv(agentEnv))
-		if agent == "" {
+	// Every tool shell carries an agent identity and only this one: identity
+	// variables named in the config are dropped above (any case), and
+	// BASHY_AGENT is set to the harness process's own (as its launcher set
+	// it), else "genie" for genie's harness or "ycode" for any other. Without
+	// it a tool call that decides an approval reads as the person (Sprint 791).
+	agent := strings.TrimSpace(os.Getenv(agentEnv))
+	if agent == "" {
+		agent = "ycode"
+		if seen[delegateCallerEnv] {
 			agent = delegateCaller
 		}
-		result = append(result, harnessrunner.EnvironmentVariable{Name: agentEnv, ValueRef: "harness://agent", Value: agent})
 	}
+	result = append(result, harnessrunner.EnvironmentVariable{Name: agentEnv, ValueRef: "harness://agent", Value: agent})
 	sort.Slice(result, func(i, j int) bool { return result[i].Name < result[j].Name })
 	return result
 }
