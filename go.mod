@@ -139,9 +139,9 @@ require (
 	github.com/prometheus/procfs v0.20.1 // indirect
 	github.com/prometheus/statsd_exporter v0.29.0 // indirect
 	github.com/qiangli/gfy v0.0.0-20261121101804-aab4f6fad5be // indirect
-	github.com/qiangli/yoke/pkg/core v0.0.0-20261205144929-cd65174156bb // indirect
-	github.com/qiangli/yoke/pkg/llmgw v0.0.0-20261205144929-cd65174156bb // indirect
-	github.com/qiangli/yoke/pkg/provider v0.0.0-20261205144929-cd65174156bb // indirect
+	github.com/qiangli/yoke/pkg/core v0.0.0-20261205175447-228b8d6cc7a9 // indirect
+	github.com/qiangli/yoke/pkg/llmgw v0.0.0-20261205175447-228b8d6cc7a9 // indirect
+	github.com/qiangli/yoke/pkg/provider v0.0.0-20261205175447-228b8d6cc7a9 // indirect
 	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
 	github.com/richardlehane/mscfb v1.0.8 // indirect
 	github.com/richardlehane/msoleps v1.0.6 // indirect
