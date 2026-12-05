@@ -178,3 +178,30 @@ func TestEnvironmentAlwaysSetsOneAgentIdentity(t *testing.T) {
 		}
 	}
 }
+
+// Sprint 791 K9 F5: the delegate caller is matched without regard to case and
+// always forced, and session/instance identity names are never forwarded.
+func TestEnvironmentDelegateCallerAndSessionIdentity(t *testing.T) {
+	t.Setenv("BASHY_DELEGATE_CALLER", "other")
+	t.Setenv("BASHY_AGENT", "")
+	for _, k := range []string{"WEAVE_CONDUCTOR", "BASHY_SESSION_CLAIM", "BASHY_INSTANCE_LABEL", "BASHY_INSTANCE_FAMILY", "CLAUDE_CODE_SESSION_ID"} {
+		t.Setenv(k, "x")
+	}
+	vars := testExecutorWithNames(t, []string{"bashy_delegate_caller", "weave_conductor", "BASHY_SESSION_CLAIM",
+		"BASHY_INSTANCE_LABEL", "BASHY_INSTANCE_FAMILY", "CLAUDE_CODE_SESSION_ID"}).environment()
+	n := 0
+	for _, v := range vars {
+		switch strings.ToUpper(v.Name) {
+		case "BASHY_DELEGATE_CALLER":
+			n++
+			if v.Name != "BASHY_DELEGATE_CALLER" || v.Value != "genie" {
+				t.Fatalf("delegate caller entry %+v, want BASHY_DELEGATE_CALLER=genie", v)
+			}
+		case "WEAVE_CONDUCTOR", "BASHY_SESSION_CLAIM", "BASHY_INSTANCE_LABEL", "BASHY_INSTANCE_FAMILY", "CLAUDE_CODE_SESSION_ID":
+			t.Fatalf("identity variable forwarded: %+v", v)
+		}
+	}
+	if got, _ := envValue(vars, "BASHY_AGENT"); n != 1 || got != "genie" {
+		t.Fatalf("delegate caller entries %d, BASHY_AGENT %q; want 1 and genie", n, got)
+	}
+}

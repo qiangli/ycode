@@ -362,7 +362,8 @@ var quietDefaults = map[string]string{"BASHY_HINTS": "off", "BASHY_ADVISOR": "of
 func identityEnv(name string) bool {
 	upper := strings.ToUpper(strings.TrimSpace(name))
 	switch upper {
-	case agentEnv, "BASHY_AGENT_ID", "WEAVE_AGENT", "BASHY_INSTANCE", "BASHY_INSTANCE_UUID", "BASHY_PRINCIPAL":
+	case agentEnv, "BASHY_AGENT_ID", "WEAVE_AGENT", "WEAVE_CONDUCTOR", "BASHY_INSTANCE", "BASHY_INSTANCE_UUID",
+		"BASHY_INSTANCE_LABEL", "BASHY_INSTANCE_FAMILY", "BASHY_SESSION_CLAIM", "BASHY_PRINCIPAL", "CLAUDE_CODE_SESSION_ID":
 		return true
 	}
 	for _, marker := range fleet.MarkerEnvs() {
@@ -379,7 +380,10 @@ func (e *Executor) environment() []harnessrunner.EnvironmentVariable {
 	result := make([]harnessrunner.EnvironmentVariable, 0, len(names)+1)
 	seen := make(map[string]bool, len(names)+1)
 	for _, name := range names {
-		if name == "" || seen[name] || name == "BASHY_AGENTIC" || identityEnv(name) {
+		if strings.EqualFold(strings.TrimSpace(name), delegateCallerEnv) {
+			name = delegateCallerEnv // one spelling: forced, never forwarded (Sprint 791)
+		}
+		if name == "" || seen[name] || strings.EqualFold(name, "BASHY_AGENTIC") || identityEnv(name) {
 			continue
 		}
 		seen[name] = true
