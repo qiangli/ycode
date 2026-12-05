@@ -130,3 +130,28 @@ func TestEnvironmentDelegateAllowPassesThroughOnly(t *testing.T) {
 		t.Fatal("unset BASHY_DELEGATE_ALLOW must stay absent")
 	}
 }
+
+// Sprint 791: genie's tool shell carries genie's own agent identity, so a
+// tool call that decides an approval is genie's (and needs the person's
+// delegation), never the person's. The identity comes from genie's process,
+// is forced over any declared or inherited value, and defaults to "genie".
+func TestEnvironmentCarriesGeniesAgentIdentity(t *testing.T) {
+	t.Setenv("BASHY_AGENT", "owner-genie")
+	executor := testExecutorWithNames(t, []string{"BASHY_DELEGATE_CALLER", "BASHY_AGENT"})
+	if got, ok := envValue(executor.environment(), "BASHY_AGENT"); !ok || got != "owner-genie" {
+		t.Fatalf("BASHY_AGENT = %q, %v; want genie's own owner-genie", got, ok)
+	}
+	t.Setenv("BASHY_AGENT", "")
+	executor = testExecutorWithNames(t, []string{"BASHY_DELEGATE_CALLER"})
+	if got, ok := envValue(executor.environment(), "BASHY_AGENT"); !ok || got != "genie" {
+		t.Fatalf("BASHY_AGENT with none set = %q, %v; want genie", got, ok)
+	}
+}
+
+func TestEnvironmentAddsNoAgentIdentityOutsideGenie(t *testing.T) {
+	t.Setenv("BASHY_AGENT", "someone")
+	executor := testExecutorWithNames(t, []string{"BASHY_AGENT", "PATH"})
+	if got, ok := envValue(executor.environment(), "BASHY_AGENT"); ok {
+		t.Fatalf("a non-genie harness forwarded BASHY_AGENT=%q", got)
+	}
+}

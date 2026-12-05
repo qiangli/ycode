@@ -349,6 +349,8 @@ func placementID(meta Meta, fallback string) string {
 const (
 	delegateCallerEnv = "BASHY_DELEGATE_CALLER"
 	delegateCaller    = "genie"
+	// agentEnv is the agent identity bashy reads (yoke pkg/ask callerAgent).
+	agentEnv = "BASHY_AGENT"
 )
 
 var quietDefaults = map[string]string{"BASHY_HINTS": "off", "BASHY_ADVISOR": "off", "BASHY_TELEMETRY_QUIET": "1"}
@@ -359,7 +361,7 @@ func (e *Executor) environment() []harnessrunner.EnvironmentVariable {
 	result := make([]harnessrunner.EnvironmentVariable, 0, len(names)+1)
 	seen := make(map[string]bool, len(names)+1)
 	for _, name := range names {
-		if name == "" || seen[name] || name == "BASHY_AGENTIC" {
+		if name == "" || seen[name] || name == "BASHY_AGENTIC" || name == agentEnv {
 			continue
 		}
 		seen[name] = true
@@ -374,6 +376,17 @@ func (e *Executor) environment() []harnessrunner.EnvironmentVariable {
 		}
 	}
 	result = append(result, harnessrunner.EnvironmentVariable{Name: "BASHY_AGENTIC", ValueRef: "harness://agentic", Value: "1"})
+	if seen[delegateCallerEnv] {
+		// The tool shell is genie acting: it carries genie's own agent
+		// identity (its process's BASHY_AGENT, else "genie"), never one it
+		// inherited and never none. Without it a tool call that decides an
+		// approval reads as the person (Sprint 791).
+		agent := strings.TrimSpace(os.Getenv(agentEnv))
+		if agent == "" {
+			agent = delegateCaller
+		}
+		result = append(result, harnessrunner.EnvironmentVariable{Name: agentEnv, ValueRef: "harness://agent", Value: agent})
+	}
 	sort.Slice(result, func(i, j int) bool { return result[i].Name < result[j].Name })
 	return result
 }
