@@ -128,9 +128,13 @@ func TestHarnessStreamWaitsForAppendNotifications(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	// Provider start is a precondition, not the behaviour under test: Run's
+	// synchronous setup (validate, session config, durable store open) takes
+	// ~0.7s cold on the dev box and over 1s on the gate lane, so a 1s budget
+	// fails on cold or slow hosts. 30s bounds a genuinely stuck start.
 	select {
 	case <-started:
-	case <-time.After(time.Second):
+	case <-time.After(30 * time.Second):
 		t.Fatal("provider did not start")
 	}
 	before := replays.Load()
