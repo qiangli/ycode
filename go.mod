@@ -139,9 +139,9 @@ require (
 	github.com/prometheus/procfs v0.20.1 // indirect
 	github.com/prometheus/statsd_exporter v0.29.0 // indirect
 	github.com/qiangli/gfy v0.0.0-20261121101804-aab4f6fad5be // indirect
-	github.com/qiangli/yoke/pkg/core v0.0.0-20261206003241-b7c9022f4792 // indirect
-	github.com/qiangli/yoke/pkg/llmgw v0.0.0-20261206003241-b7c9022f4792 // indirect
-	github.com/qiangli/yoke/pkg/provider v0.0.0-20261206003241-b7c9022f4792 // indirect
+	github.com/qiangli/yoke/pkg/core v0.0.0-20261206032610-3324c52f5bb6 // indirect
+	github.com/qiangli/yoke/pkg/llmgw v0.0.0-20261206032610-3324c52f5bb6 // indirect
+	github.com/qiangli/yoke/pkg/provider v0.0.0-20261206032610-3324c52f5bb6 // indirect
 	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
 	github.com/richardlehane/mscfb v1.0.8 // indirect
 	github.com/richardlehane/msoleps v1.0.6 // indirect
@@ -247,7 +247,7 @@ require (
 	github.com/qiangli/bonsai v0.0.0-20261123172747-32d78887eb27
 	github.com/qiangli/coreutils v0.0.0-20261204232423-44fd021d61bc
 	github.com/qiangli/ycode/examples/genie v0.0.0
-	github.com/qiangli/yoke v0.0.0-20261206003241-b7c9022f4792
+	github.com/qiangli/yoke v0.0.0-20261206032610-3324c52f5bb6
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.0.10
 	go.etcd.io/bbolt v1.5.0
