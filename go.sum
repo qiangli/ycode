@@ -1461,8 +1461,8 @@ github.com/qiangli/readline v0.1.4-0.20261121101804-6ed12265d8dd h1:Wglq9xjlWIA4
 github.com/qiangli/readline v0.1.4-0.20261121101804-6ed12265d8dd/go.mod h1:cQLXd6QQf79CZjUvOIa/ToSJ0+XoKkTCgc9dMuYLrCs=
 github.com/qiangli/sqlite v1.50.2-0.20261018085128-5fb52bf328cb h1:LLfdQXY/uXHpJm9eYP0sdcFg4IHQHzIOUwslX9TpqxI=
 github.com/qiangli/sqlite v1.50.2-0.20261018085128-5fb52bf328cb/go.mod h1:tcNzv5p84E0skkmJn038y+hWJbLQXQqEnQfeh5r2JLM=
-github.com/qiangli/yoke v0.0.0-20261207133441-8481ddefd88b h1:xixCn7yS68mv/+dqL78XGiZPAnYbGcnEEn/G/76e5Hg=
-github.com/qiangli/yoke v0.0.0-20261207133441-8481ddefd88b/go.mod h1:AfsaUUslfTZvAD6eQUUkwKca5Y+96WYKkwxhbv8N75I=
+github.com/qiangli/yoke v0.0.0-20261207183312-4272059792a1 h1:cfQG38vdmtbClJsBrcr0qJT4AcBDwkBUoBzUg6jDWc0=
+github.com/qiangli/yoke v0.0.0-20261207183312-4272059792a1/go.mod h1:AfsaUUslfTZvAD6eQUUkwKca5Y+96WYKkwxhbv8N75I=
 github.com/qiangli/yoke/external/go-billy v0.0.0-20261206161007-dad52d4d87be h1:WW+Oy3442mhujTli9A2ls5d42smzeBvYeD/L29wmMAM=
 github.com/qiangli/yoke/external/go-billy v0.0.0-20261206161007-dad52d4d87be/go.mod h1:Q0Q5T6VFoIzC2QCjcH2DnKhvD6lvneoJKxG0TYasq8E=
 github.com/qiangli/yoke/external/multierror v0.0.0-20261206161007-dad52d4d87be/go.mod h1:koKm/FhUX+X74g9NuiShrwvEGksSvh8GWnjonftUyRI=
