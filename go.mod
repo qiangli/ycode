@@ -141,9 +141,9 @@ require (
 	github.com/prometheus/procfs v0.20.1 // indirect
 	github.com/prometheus/statsd_exporter v0.29.0 // indirect
 	github.com/qiangli/gfy v0.0.0-20261121101804-aab4f6fad5be // indirect
-	github.com/qiangli/yoke/pkg/core v0.0.0-20261211215922-9b40b75185bd // indirect
-	github.com/qiangli/yoke/pkg/llmgw v0.0.0-20261211215922-9b40b75185bd // indirect
-	github.com/qiangli/yoke/pkg/provider v0.0.0-20261211215922-9b40b75185bd // indirect
+	github.com/qiangli/yoke/pkg/core v0.0.0-20261211223912-56c406eee2b0 // indirect
+	github.com/qiangli/yoke/pkg/llmgw v0.0.0-20261211223912-56c406eee2b0 // indirect
+	github.com/qiangli/yoke/pkg/provider v0.0.0-20261211223912-56c406eee2b0 // indirect
 	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
 	github.com/richardlehane/mscfb v1.0.8 // indirect
 	github.com/richardlehane/msoleps v1.0.6 // indirect
@@ -237,7 +237,7 @@ require (
 	charm.land/bubbles/v2 v2.2.1
 	charm.land/bubbletea/v2 v2.0.9
 	charm.land/lipgloss/v2 v2.0.6
-	github.com/bashsharp/bashsharp v0.0.0-20261209095319-0805da86ac9a
+	github.com/bashsharp/bashsharp v0.0.0-20261211220111-468e7995fa1e
 	github.com/blevesearch/bleve/v2 v2.5.7
 	github.com/bmatcuk/doublestar/v4 v4.10.0
 	github.com/creack/pty/v2 v2.0.1
@@ -253,7 +253,7 @@ require (
 	github.com/qiangli/bonsai v0.0.0-20261123172747-32d78887eb27
 	github.com/qiangli/coreutils v0.0.0-20261211212703-e019dbe0186b
 	github.com/qiangli/ycode/examples/genie v0.0.0
-	github.com/qiangli/yoke v0.0.0-20261211215922-9b40b75185bd
+	github.com/qiangli/yoke v0.0.0-20261211223912-56c406eee2b0
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.0.10
 	go.etcd.io/bbolt v1.5.0
