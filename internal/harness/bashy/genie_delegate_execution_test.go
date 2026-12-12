@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/qiangli/ycode/pkg/harnessrunner"
 	"github.com/qiangli/ycode/internal/harness/stages/hitl"
+	"github.com/qiangli/ycode/pkg/harnessrunner"
 )
 
 func runCall(t *testing.T, executor *Executor, script string) harnessrunner.Result {

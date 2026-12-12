@@ -13,8 +13,8 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/qiangli/yoke/pkg/atlas"
 	"github.com/qiangli/bash/syntax"
+	"github.com/qiangli/yoke/pkg/atlas"
 )
 
 var environmentName = regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]*$`)

@@ -26,14 +26,14 @@ import (
 
 	"github.com/google/uuid"
 
+	"github.com/qiangli/bash/interp"
+	"github.com/qiangli/bash/syntax"
 	harnesscli "github.com/qiangli/ycode/internal/harness/cli"
 	"github.com/qiangli/ycode/internal/harness/event"
 	"github.com/qiangli/ycode/internal/harness/frontend"
 	"github.com/qiangli/ycode/internal/harness/frontend/tui"
 	harnessspec "github.com/qiangli/ycode/internal/harness/spec"
 	public "github.com/qiangli/ycode/pkg/ycode"
-	"github.com/qiangli/bash/interp"
-	"github.com/qiangli/bash/syntax"
 )
 
 // LiteralShell, when set, runs a literal command line typed in the TUI (the

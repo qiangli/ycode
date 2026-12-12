@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/qiangli/ycode/pkg/harnessrunner"
 	"github.com/qiangli/ycode/internal/harness/message"
 	"github.com/qiangli/ycode/internal/harness/pipeline"
+	"github.com/qiangli/ycode/pkg/harnessrunner"
 )
 
 // forEach collects each iteration's result value directly: a denied map and

@@ -4,8 +4,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/qiangli/yoke/pkg/atlas"
 	"github.com/qiangli/bash/syntax"
+	"github.com/qiangli/yoke/pkg/atlas"
 )
 
 // Functions and their Bash# decorators. A call to a function defined in the

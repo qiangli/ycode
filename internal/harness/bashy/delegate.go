@@ -7,9 +7,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/qiangli/bash/syntax"
 	harnessrunner "github.com/qiangli/ycode/pkg/harnessrunner"
 	"github.com/qiangli/yoke/pkg/atlas"
-	"github.com/qiangli/bash/syntax"
 
 	"github.com/qiangli/ycode/internal/harness/stages/hitl"
 )
