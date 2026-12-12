@@ -2,7 +2,7 @@ module github.com/qiangli/ycode
 
 go 1.27.0
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 // yoke's files panel uses the maintained File Browser (module
 // github.com/gtsteffaniak/filebrowser/backend, qiangli/filebrowser-quantum fork,
@@ -141,9 +141,9 @@ require (
 	github.com/prometheus/procfs v0.20.1 // indirect
 	github.com/prometheus/statsd_exporter v0.29.0 // indirect
 	github.com/qiangli/gfy v0.0.0-20261121101804-aab4f6fad5be // indirect
-	github.com/qiangli/yoke/pkg/core v0.0.0-20261212030618-301f3d29b9e4 // indirect
-	github.com/qiangli/yoke/pkg/llmgw v0.0.0-20261212030618-301f3d29b9e4 // indirect
-	github.com/qiangli/yoke/pkg/provider v0.0.0-20261212030618-301f3d29b9e4 // indirect
+	github.com/qiangli/yoke/pkg/core v0.0.0-20261212040503-fd46788f1aeb // indirect
+	github.com/qiangli/yoke/pkg/llmgw v0.0.0-20261212040503-fd46788f1aeb // indirect
+	github.com/qiangli/yoke/pkg/provider v0.0.0-20261212040503-fd46788f1aeb // indirect
 	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
 	github.com/richardlehane/mscfb v1.0.8 // indirect
 	github.com/richardlehane/msoleps v1.0.6 // indirect
@@ -187,10 +187,10 @@ require (
 	go.uber.org/zap v1.28.0 // indirect
 	go.yaml.in/yaml/v2 v2.4.4 // indirect
 	go.yaml.in/yaml/v3 v3.0.5 // indirect
-	golang.org/x/crypto v0.59.0 // indirect
+	golang.org/x/crypto v0.60.0 // indirect
 	golang.org/x/exp v0.0.0-20260908205506-85c1c2202aba // indirect
 	golang.org/x/mod v0.42.0 // indirect
-	golang.org/x/net v0.63.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/oauth2 v0.37.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/text v0.44.0 // indirect
@@ -237,7 +237,7 @@ require (
 	charm.land/bubbles/v2 v2.2.1
 	charm.land/bubbletea/v2 v2.0.9
 	charm.land/lipgloss/v2 v2.0.6
-	github.com/bashsharp/bashsharp v0.0.0-20261212030643-e832660697ed
+	github.com/bashsharp/bashsharp v0.0.0-20261212040516-b13e2e2944f3
 	github.com/blevesearch/bleve/v2 v2.5.7
 	github.com/bmatcuk/doublestar/v4 v4.10.0
 	github.com/creack/pty/v2 v2.0.1
@@ -251,9 +251,9 @@ require (
 	github.com/qiangli/aperio v0.0.0-20260506091308-bb748c16502c
 	github.com/qiangli/bash v0.0.0-20261210225215-4c21dd2585a0
 	github.com/qiangli/bonsai v0.0.0-20261123172747-32d78887eb27
-	github.com/qiangli/coreutils v0.0.0-20261212030542-ae1451ac2c55
+	github.com/qiangli/coreutils v0.0.0-20261212040329-32f5d72d0f98
 	github.com/qiangli/ycode/examples/genie v0.0.0
-	github.com/qiangli/yoke v0.0.0-20261212030618-301f3d29b9e4
+	github.com/qiangli/yoke v0.0.0-20261212040503-fd46788f1aeb
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.0.10
 	go.etcd.io/bbolt v1.5.0

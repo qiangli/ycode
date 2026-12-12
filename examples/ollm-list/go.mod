@@ -2,7 +2,7 @@ module example/ollm-list
 
 go 1.27
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 require github.com/qiangli/coreutils v0.0.0
 
