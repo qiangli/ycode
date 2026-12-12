@@ -85,7 +85,7 @@ func answer(t *testing.T, host *tuiHost, session, text string) (string, error) {
 // guidance and no provider request is made under B.
 func TestResumeAcrossConfigNeverMixesHistory(t *testing.T) {
 	t.Setenv("OPENAI_API_KEY", "test-secret")
-	t.Setenv("HOME", t.TempDir())
+	isolateHome(t)
 	t.Setenv("BASHY_HOME", "")
 	dir := t.TempDir()
 	configA := clearFixture(t, dir, "a.yaml", "config-a")
@@ -148,7 +148,7 @@ func TestResumeAcrossConfigNeverMixesHistory(t *testing.T) {
 // the same path brings its own terminal route, not the one compiled before.
 func TestRebindSameFileRecomputesRoute(t *testing.T) {
 	t.Setenv("OPENAI_API_KEY", "test-secret")
-	t.Setenv("HOME", t.TempDir())
+	isolateHome(t)
 	t.Setenv("BASHY_HOME", "")
 	dir := t.TempDir()
 	config := clearFixture(t, dir, "agent.yaml", "route-fixture")
@@ -191,7 +191,7 @@ func TestRebindSameFileRecomputesRoute(t *testing.T) {
 // required-flag guard as every other declared command shortcut.
 func TestClearHonorsAuthoredRequiredFlag(t *testing.T) {
 	t.Setenv("OPENAI_API_KEY", "test-secret")
-	t.Setenv("HOME", t.TempDir())
+	isolateHome(t)
 	t.Setenv("BASHY_HOME", "")
 	dir := t.TempDir()
 	config := clearFixture(t, dir, "agent.yaml", "flag-fixture")
@@ -226,7 +226,7 @@ func TestClearHonorsAuthoredRequiredFlag(t *testing.T) {
 // the next turn runs.
 func TestResumeBindsSelectionOnlySessions(t *testing.T) {
 	t.Setenv("OPENAI_API_KEY", "test-secret")
-	t.Setenv("HOME", t.TempDir())
+	isolateHome(t)
 	t.Setenv("BASHY_HOME", "")
 	for _, c := range []struct {
 		name  string
@@ -279,7 +279,7 @@ func TestResumeBindsSelectionOnlySessions(t *testing.T) {
 // the file fails closed instead of silently running the new policy.
 func TestRestoredBindingDispatchesDeclaredActionsOnIt(t *testing.T) {
 	t.Setenv("OPENAI_API_KEY", "test-secret")
-	t.Setenv("HOME", t.TempDir())
+	isolateHome(t)
 	t.Setenv("BASHY_HOME", "")
 	dir := t.TempDir()
 	config := clearFixture(t, dir, "agent.yaml", "config-a")
@@ -339,7 +339,7 @@ func TestRestoredBindingDispatchesDeclaredActionsOnIt(t *testing.T) {
 // $(...) and backticks never evaluated, and an ordinary path as before.
 func TestConfigSlashLiteralPaths(t *testing.T) {
 	t.Setenv("OPENAI_API_KEY", "test-secret")
-	t.Setenv("HOME", t.TempDir())
+	isolateHome(t)
 	t.Setenv("BASHY_HOME", "")
 	dir := t.TempDir()
 	configA := clearFixture(t, dir, "a.yaml", "config-a")

@@ -264,7 +264,7 @@ func (p *textAgentBlockingProvider) Send(ctx context.Context, _ *api.Request) (<
 }
 
 func TestTextAgentCloseCancelsAndSettles(t *testing.T) {
-	t.Setenv("HOME", t.TempDir())
+	isolateHome(t)
 	t.Setenv("BASHY_HOME", t.TempDir())
 	defer llmbudget.SetDefault(llmbudget.New(llmbudget.Config{StatePath: filepath.Join(t.TempDir(), "meter.json")}))()
 	path, _ := filepath.Abs(filepath.Join("..", "..", "examples", "agent.yaml"))
@@ -332,7 +332,7 @@ func (p *textAgentSourceProvider) Send(ctx context.Context, request *api.Request
 }
 
 func TestTextAgentFreezesSourceAtPreparation(t *testing.T) {
-	t.Setenv("HOME", t.TempDir())
+	isolateHome(t)
 	t.Setenv("BASHY_HOME", t.TempDir())
 	defer llmbudget.SetDefault(llmbudget.New(llmbudget.Config{StatePath: filepath.Join(t.TempDir(), "meter.json")}))()
 	raw, err := os.ReadFile(filepath.Join("..", "..", "examples", "agent.yaml"))

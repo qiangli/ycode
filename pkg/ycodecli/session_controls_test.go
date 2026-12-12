@@ -11,7 +11,7 @@ import (
 )
 
 func TestDeclaredSessionControlsExecuteAndDryRun(t *testing.T) {
-	t.Setenv("HOME", t.TempDir())
+	isolateHome(t)
 	t.Setenv("BASHY_HOME", "")
 	provider := &applicationProvider{}
 	app, err := openHarnessApplication(harnessFixture(t), public.WithHarnessProvider("openai", provider))
@@ -78,7 +78,7 @@ func TestDeclaredSessionControlsExecuteAndDryRun(t *testing.T) {
 // `steering` class, ready for the compiled loop's next queue.drain — not
 // just that the dry run prints a plausible envelope.
 func TestSessionSayAdmitsTextToTheCompiledSteeringQueue(t *testing.T) {
-	t.Setenv("HOME", t.TempDir())
+	isolateHome(t)
 	t.Setenv("BASHY_HOME", "")
 	provider := &applicationProvider{}
 	app, err := openHarnessApplication(harnessFixture(t), public.WithHarnessProvider("openai", provider))

@@ -13,7 +13,7 @@ import (
 )
 
 func TestYAMLCLIProjectsInputsThroughDurableHarness(t *testing.T) {
-	t.Setenv("HOME", t.TempDir())
+	isolateHome(t)
 	provider := &applicationProvider{}
 	app, err := openHarnessApplication(harnessFixture(t), public.WithHarnessProvider("openai", provider))
 	if err != nil {
@@ -64,7 +64,7 @@ func TestYAMLCLIProjectsInputsThroughDurableHarness(t *testing.T) {
 }
 
 func TestYAMLCLIRejectsEmptyStdinAndMismatchedRoute(t *testing.T) {
-	t.Setenv("HOME", t.TempDir())
+	isolateHome(t)
 	app, err := openHarnessApplication(harnessFixture(t), public.WithHarnessProvider("openai", &applicationProvider{}))
 	if err != nil {
 		t.Fatal(err)

@@ -51,7 +51,7 @@ func (m *serveTestMessage) Respond(value []byte) error {
 }
 
 func TestServeCompositionRootBindsConfiguredHTTPWebSocketAndNATS(t *testing.T) {
-	t.Setenv("HOME", t.TempDir())
+	isolateHome(t)
 	t.Setenv("YCODE_HTTP_TOKEN", "http-token")
 	t.Setenv("YCODE_WS_TOKEN", "ws-token")
 	t.Setenv("YCODE_NATS_TOKEN", "nats-token")

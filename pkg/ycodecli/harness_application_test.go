@@ -33,7 +33,7 @@ func (p *applicationProvider) Send(_ context.Context, request *api.Request) (<-c
 }
 
 func TestCompositionRootRoutesOneShotStdinREPLAndTUIThroughHarness(t *testing.T) {
-	t.Setenv("HOME", t.TempDir())
+	isolateHome(t)
 	fixture, err := filepath.Abs(filepath.Join("..", "..", "examples", "agent.yaml"))
 	if err != nil {
 		t.Fatal(err)
@@ -67,7 +67,7 @@ func TestCompositionRootRoutesOneShotStdinREPLAndTUIThroughHarness(t *testing.T)
 }
 
 func TestCompositionRootRejectsUndeclaredFrontend(t *testing.T) {
-	t.Setenv("HOME", t.TempDir())
+	isolateHome(t)
 	fixture, _ := filepath.Abs(filepath.Join("..", "..", "examples", "agent.yaml"))
 	app, err := openHarnessApplication(fixture, public.WithHarnessProvider("openai", &applicationProvider{}))
 	if err != nil {
@@ -105,7 +105,7 @@ func (p *emptyFirstProvider) Send(_ context.Context, _ *api.Request) (<-chan *ap
 // An empty completion is its own outcome class: a route that lists
 // empty-response in retryOn asks again; one that does not fails the turn.
 func TestRouteRetriesAnEmptyResponse(t *testing.T) {
-	t.Setenv("HOME", t.TempDir())
+	isolateHome(t)
 	source, err := os.ReadFile(filepath.Join("..", "..", "examples", "agent.yaml"))
 	if err != nil {
 		t.Fatal(err)
@@ -188,7 +188,7 @@ func (p *wrongToolProvider) Send(_ context.Context, request *api.Request) (<-cha
 // on; the model reads why on its next request. (A call to another tool stays
 // a protocol error: the adapter admits only bashy.)
 func TestInvalidToolCallIsDeniedNotFatal(t *testing.T) {
-	t.Setenv("HOME", t.TempDir())
+	isolateHome(t)
 	fixture, _ := filepath.Abs(filepath.Join("..", "..", "examples", "genie", "agent.yaml"))
 	provider := &wrongToolProvider{}
 	app, err := openHarnessApplication(fixture, public.WithHarnessProvider("openai", provider))

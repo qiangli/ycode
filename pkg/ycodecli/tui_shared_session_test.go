@@ -25,7 +25,7 @@ import (
 // web selector and the terminal UI adapter maps the very same transcript.
 func TestWebTurnVisibleToTUIAdapter(t *testing.T) {
 	t.Setenv("OPENAI_API_KEY", "test-secret")
-	t.Setenv("HOME", t.TempDir())
+	isolateHome(t)
 	t.Setenv("BASHY_HOME", "")
 	workdir := t.TempDir()
 	canonical, err := os.ReadFile(harnessFixture(t))
@@ -92,7 +92,7 @@ func TestWebTurnVisibleToTUIAdapter(t *testing.T) {
 func TestWebAndTUIShareSessions(t *testing.T) {
 	t.Setenv("OPENAI_API_KEY", "test-secret")
 	t.Setenv("YCODE_HTTP_TOKEN", "web-bearer")
-	t.Setenv("HOME", t.TempDir())
+	isolateHome(t)
 	t.Setenv("BASHY_HOME", "")
 	workdir := t.TempDir()
 	canonical, err := os.ReadFile(harnessFixture(t))
@@ -291,7 +291,7 @@ func (p *pausingProvider) Send(ctx context.Context, request *api.Request) (<-cha
 // the turn completes, and with nothing paused /resume is the session switch.
 func TestTUIResumeContinuesLivePause(t *testing.T) {
 	t.Setenv("OPENAI_API_KEY", "test-secret")
-	t.Setenv("HOME", t.TempDir())
+	isolateHome(t)
 	t.Setenv("BASHY_HOME", "")
 	workdir := t.TempDir()
 	canonical, err := os.ReadFile(harnessFixture(t))
@@ -366,7 +366,7 @@ func TestTUIResumeContinuesLivePause(t *testing.T) {
 // missing session.
 func TestTUIResumeFromFreshSessionOpensLatestSaved(t *testing.T) {
 	t.Setenv("OPENAI_API_KEY", "test-secret")
-	t.Setenv("HOME", t.TempDir())
+	isolateHome(t)
 	t.Setenv("BASHY_HOME", "")
 	workdir := t.TempDir()
 	canonical, err := os.ReadFile(harnessFixture(t))
@@ -411,7 +411,7 @@ func TestTUIResumeFromFreshSessionOpensLatestSaved(t *testing.T) {
 // switch through Harness.Plan.
 func TestTUISlashFollowsAuthoredDispatch(t *testing.T) {
 	t.Setenv("OPENAI_API_KEY", "test-secret")
-	t.Setenv("HOME", t.TempDir())
+	isolateHome(t)
 	t.Setenv("BASHY_HOME", "")
 	workdir := t.TempDir()
 	canonical, err := os.ReadFile(harnessFixture(t))

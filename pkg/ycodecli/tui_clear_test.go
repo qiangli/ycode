@@ -172,7 +172,7 @@ func TestTUIClearOverPTY(t *testing.T) {
 // terminal pointer to a new session that keeps the model selection.
 func TestClearRefusesLiveTurnAndCarriesModel(t *testing.T) {
 	t.Setenv("OPENAI_API_KEY", "test-secret")
-	t.Setenv("HOME", t.TempDir())
+	isolateHome(t)
 	t.Setenv("BASHY_HOME", "")
 	workdir := t.TempDir()
 	fixture := clearFixture(t, workdir, "agent.yaml", "clear-fixture")
