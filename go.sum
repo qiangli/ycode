@@ -4499,3 +4499,16 @@ tags.cncf.io/container-device-interface v1.1.0 h1:RnxNhxF1JOu6CJUVpetTYvrXHdxw9j
 tags.cncf.io/container-device-interface v1.1.0/go.mod h1:76Oj0Yqp9FwTx/pySDc8Bxjpg+VqXfDb50cKAXVJ34Q=
 tags.cncf.io/container-device-interface/specs-go v1.1.0 h1:QRZVeAceQM+zTZe12eyfuJuuzp524EKYwhmvLd+h+yQ=
 tags.cncf.io/container-device-interface/specs-go v1.1.0/go.mod h1:u86hoFWqnh3hWz3esofRFKbI261bUlvUfLKGrDhJkgQ=
+github.com/qiangli/yoke v0.0.0-20261214131600-5c05aadf036b h1:6yJ0bdtePcFrSsKINDZ3aIkbof3JNkwER5eMfL3K+NU=
+github.com/qiangli/yoke v0.0.0-20261214131600-5c05aadf036b/go.mod h1:WXbusiJ2MXcyXJ+5jaigwtnybBIpPH2gg4E7bvASpqo=
+github.com/qiangli/yoke/external/go-billy v0.0.0-20261214131600-5c05aadf036b h1:+GVaOrUL/AOt9VBnoSo+BtVKM+MP6oDhqfWzB9xkycY=
+github.com/qiangli/yoke/external/go-billy v0.0.0-20261214131600-5c05aadf036b/go.mod h1:Q0Q5T6VFoIzC2QCjcH2DnKhvD6lvneoJKxG0TYasq8E=
+github.com/qiangli/yoke/external/multierror v0.0.0-20261214131600-5c05aadf036b/go.mod h1:koKm/FhUX+X74g9NuiShrwvEGksSvh8GWnjonftUyRI=
+github.com/qiangli/yoke/external/runewidth v0.0.0-20261214131600-5c05aadf036b h1:wox7e/sIUzebwlWvwi3SD2inFqjlfhi0LSpnX1vCZzw=
+github.com/qiangli/yoke/external/runewidth v0.0.0-20261214131600-5c05aadf036b/go.mod h1:tARgoBZEIZ6C6/dzI4z9VZDCJgeKklZbjfHXG9bGt5o=
+github.com/qiangli/yoke/pkg/core v0.0.0-20261214131600-5c05aadf036b h1:Fqg3sOGJ5ugyJWJfDz8Qbe8iPeRvWnymwft5IwqMXRA=
+github.com/qiangli/yoke/pkg/core v0.0.0-20261214131600-5c05aadf036b/go.mod h1:SsCTvIqwpQHOFog6D4prayf5qhxv/Jh31Si/GmUYPGo=
+github.com/qiangli/yoke/pkg/llmgw v0.0.0-20261214131600-5c05aadf036b h1:JWISiH5bHsGPdVCI+56FLMRAwdhn+MzDSWSF0LRZo5E=
+github.com/qiangli/yoke/pkg/llmgw v0.0.0-20261214131600-5c05aadf036b/go.mod h1:a543r0O2N6o7ePYf+c3qfVxxHU/A9mAuMkPYv6rDxII=
+github.com/qiangli/yoke/pkg/provider v0.0.0-20261214131600-5c05aadf036b h1:ac7hqgv42cXtIGghLFVU9zZdb/06DDPtClqQQQK7NFs=
+github.com/qiangli/yoke/pkg/provider v0.0.0-20261214131600-5c05aadf036b/go.mod h1:bF/nmRlAjAEAC93waUJgTm7VM6M8dX7Db0UxDvHCSFc=
