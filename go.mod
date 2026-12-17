@@ -221,17 +221,17 @@ replace github.com/qiangli/ycode/examples/genie v0.0.0 => ./examples/genie
 
 // S407.6: preserve v0.0.27 TUI widths without constructing Unicode LUTs at
 // process startup (the same fork pinned by Bashy's one-file shell).
-replace github.com/mattn/go-runewidth => github.com/qiangli/yoke/external/runewidth v0.0.0-20261216233233-5ec48e50e798
+replace github.com/mattn/go-runewidth => github.com/qiangli/yoke/external/runewidth v0.0.0-20261216235930-0f7885cabd01
 
 replace github.com/odvcencio/gotreesitter => github.com/qiangli/gotreesitter v0.0.0-20261121101804-5522e72a297d
 
-replace github.com/go-git/go-billy/v5 => github.com/qiangli/yoke/external/go-billy v0.0.0-20261216233233-5ec48e50e798
+replace github.com/go-git/go-billy/v5 => github.com/qiangli/yoke/external/go-billy v0.0.0-20261216235930-0f7885cabd01
 
-replace github.com/hashicorp/go-multierror => github.com/qiangli/yoke/external/multierror v0.0.0-20261216233233-5ec48e50e798
+replace github.com/hashicorp/go-multierror => github.com/qiangli/yoke/external/multierror v0.0.0-20261216235930-0f7885cabd01
 
-replace github.com/hashicorp/errwrap => github.com/qiangli/yoke/external/errwrap v0.0.0-20261216233233-5ec48e50e798
+replace github.com/hashicorp/errwrap => github.com/qiangli/yoke/external/errwrap v0.0.0-20261216235930-0f7885cabd01
 
-replace github.com/cyphar/filepath-securejoin => github.com/qiangli/yoke/external/securejoin v0.0.0-20261216233233-5ec48e50e798
+replace github.com/cyphar/filepath-securejoin => github.com/qiangli/yoke/external/securejoin v0.0.0-20261216235930-0f7885cabd01
 
 require (
 	charm.land/bubbles/v2 v2.2.1
@@ -289,4 +289,4 @@ replace github.com/hashicorp/yamux => github.com/qiangli/yamux v0.1.0
 
 replace github.com/libp2p/go-yamux/v5 => github.com/qiangli/yamux/v5 v5.0.1-0.20261121101804-2fc3d8a5d2f2
 
-replace github.com/qiangli/yoke/pkg/oci => github.com/qiangli/yoke/pkg/oci v0.0.0-20261216233233-5ec48e50e798
+replace github.com/qiangli/yoke/pkg/oci => github.com/qiangli/yoke/pkg/oci v0.0.0-20261216235930-0f7885cabd01

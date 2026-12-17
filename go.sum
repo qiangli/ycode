@@ -1463,11 +1463,11 @@ github.com/qiangli/sqlite v1.50.2-0.20261018085128-5fb52bf328cb h1:LLfdQXY/uXHpJ
 github.com/qiangli/sqlite v1.50.2-0.20261018085128-5fb52bf328cb/go.mod h1:tcNzv5p84E0skkmJn038y+hWJbLQXQqEnQfeh5r2JLM=
 github.com/qiangli/yoke v0.0.0-20261216235930-0f7885cabd01 h1:thn5IjqaabQlXlmJk63bCtzKNV+cNq+XwmtSvDPGmSY=
 github.com/qiangli/yoke v0.0.0-20261216235930-0f7885cabd01/go.mod h1:kDsaVxns7365fVjrllOg48vvAstg0SLKhhucCaz8wpU=
-github.com/qiangli/yoke/external/go-billy v0.0.0-20261216233233-5ec48e50e798 h1:hx+KlLrutRcAGU/7pTkBPCsrmj9Ff4dGW3DmaJjtqDA=
-github.com/qiangli/yoke/external/go-billy v0.0.0-20261216233233-5ec48e50e798/go.mod h1:Q0Q5T6VFoIzC2QCjcH2DnKhvD6lvneoJKxG0TYasq8E=
-github.com/qiangli/yoke/external/multierror v0.0.0-20261216233233-5ec48e50e798/go.mod h1:koKm/FhUX+X74g9NuiShrwvEGksSvh8GWnjonftUyRI=
-github.com/qiangli/yoke/external/runewidth v0.0.0-20261216233233-5ec48e50e798 h1:epcBndrSoAUGLTwilVyWS+VcQCSsmYBsdaYLZlwT+DE=
-github.com/qiangli/yoke/external/runewidth v0.0.0-20261216233233-5ec48e50e798/go.mod h1:tARgoBZEIZ6C6/dzI4z9VZDCJgeKklZbjfHXG9bGt5o=
+github.com/qiangli/yoke/external/go-billy v0.0.0-20261216235930-0f7885cabd01 h1:abtRbvJ+/L2UObLuvKrCyLfJMJuArGjZkqpPjaIoxDM=
+github.com/qiangli/yoke/external/go-billy v0.0.0-20261216235930-0f7885cabd01/go.mod h1:Q0Q5T6VFoIzC2QCjcH2DnKhvD6lvneoJKxG0TYasq8E=
+github.com/qiangli/yoke/external/multierror v0.0.0-20261216235930-0f7885cabd01/go.mod h1:koKm/FhUX+X74g9NuiShrwvEGksSvh8GWnjonftUyRI=
+github.com/qiangli/yoke/external/runewidth v0.0.0-20261216235930-0f7885cabd01 h1:1JrtNDHcOe6p6k7rdBlfeZcxegemXIsoHK8a9P1wMxc=
+github.com/qiangli/yoke/external/runewidth v0.0.0-20261216235930-0f7885cabd01/go.mod h1:tARgoBZEIZ6C6/dzI4z9VZDCJgeKklZbjfHXG9bGt5o=
 github.com/qiangli/yoke/pkg/core v0.0.0-20261216235930-0f7885cabd01 h1:ikxQLXc2ruUzCNX5+jlCminBBQNCCtANitxEwFTvwns=
 github.com/qiangli/yoke/pkg/core v0.0.0-20261216235930-0f7885cabd01/go.mod h1:LswY3RmUr8CCML8nzH+StBIKclagwAjQvBOgcmDHsno=
 github.com/qiangli/yoke/pkg/llmgw v0.0.0-20261216235930-0f7885cabd01 h1:e6yIj8mecxHjVLya2K6dhgM5gpCeIollgQu4cmOvruY=
