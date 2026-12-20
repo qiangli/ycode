@@ -239,7 +239,7 @@ require (
 	charm.land/bubbles/v2 v2.2.1
 	charm.land/bubbletea/v2 v2.0.9
 	charm.land/lipgloss/v2 v2.0.6
-	github.com/bashsharp/bashsharp v0.0.0-20261220110510-f20db42cd08f
+	github.com/bashsharp/bashsharp v0.0.0-20261220111728-99c078a2067b
 	github.com/blevesearch/bleve/v2 v2.5.7
 	github.com/bmatcuk/doublestar/v4 v4.10.0
 	github.com/creack/pty/v2 v2.0.1
