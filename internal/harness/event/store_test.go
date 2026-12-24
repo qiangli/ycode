@@ -269,3 +269,46 @@ func TestCursorFollowsAppendsFromAnotherStore(t *testing.T) {
 		t.Fatalf("tail = %+v, want the one control event at sequence 5", got)
 	}
 }
+
+// A reader that meets a writer in the middle of a record sees the events
+// before it, whole; it does not report a corrupt log.
+func TestReplayLeavesAnUnfinishedRecordForTheNextRead(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "events.jsonl")
+	store, err := Open(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, typ := range []string{"one", "two"} {
+		if _, err := store.Append(Draft{SessionID: "s", RunID: "r", Type: typ}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	whole, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	first := strings.IndexByte(string(whole), '\n') + 1
+	for cut := first; cut <= len(whole); cut++ {
+		if err := os.WriteFile(path, whole[:cut], 0o600); err != nil {
+			t.Fatal(err)
+		}
+		want := 1
+		if cut == len(whole) {
+			want = 2
+		}
+		if events, err := Replay(path); err != nil || len(events) != want {
+			t.Fatalf("%d of %d bytes written: %d events, %v; want %d", cut, len(whole), len(events), err, want)
+		}
+		// An incremental reader that starts here still gets the record later.
+		reader := NewReader(path)
+		if events, err := reader.Replay(); err != nil || len(events) != want {
+			t.Fatalf("reader at %d of %d bytes: %d events, %v; want %d", cut, len(whole), len(events), err, want)
+		}
+		if err := os.WriteFile(path, whole, 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if events, err := reader.Replay(); err != nil || len(events) != 2 {
+			t.Fatalf("reader started at %d of %d bytes, then the rest: %d events, %v; want 2", cut, len(whole), len(events), err)
+		}
+	}
+}

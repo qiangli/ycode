@@ -248,15 +248,11 @@ func (r *Reader) Replay() ([]Event, error) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	if !r.loaded {
-		events, err := Replay(r.path)
+		events, offset, err := replay(r.path)
 		if err != nil {
 			return nil, err
 		}
-		info, err := os.Stat(r.path)
-		if err != nil {
-			return nil, err
-		}
-		cursor := Cursor{Offset: info.Size()}
+		cursor := Cursor{Offset: offset}
 		if len(events) > 0 {
 			cursor.Sequence = events[len(events)-1].Sequence
 			cursor.Digest = events[len(events)-1].Digest
@@ -493,13 +489,24 @@ func redact(value any) {
 }
 
 // Replay validates and returns the complete event stream.
+//
+// Readers do not take the append lock, so a writer can be in the middle of
+// its last record. Every record ends in a newline: a final one without it is
+// left for the next read, as TailReader does, and is not a corrupt log.
 func Replay(path string) ([]Event, error) {
-	f, err := os.Open(path)
+	events, _, err := replay(path)
+	return events, err
+}
+
+// replay also returns the offset just after the last finished record.
+func replay(path string) ([]Event, int64, error) {
+	data, err := os.ReadFile(path)
 	if err != nil {
-		return nil, err
+		return nil, 0, err
 	}
-	defer f.Close()
-	return Decode(f)
+	data = data[:bytes.LastIndexByte(data, '\n')+1]
+	events, err := Decode(bytes.NewReader(data))
+	return events, int64(len(data)), err
 }
 
 // Decode reads a JSONL stream and rejects unknown schema versions, gaps and
