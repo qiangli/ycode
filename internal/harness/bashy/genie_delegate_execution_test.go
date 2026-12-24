@@ -5,6 +5,7 @@ package bashy
 import (
 	"context"
 	"encoding/json"
+	"os/exec"
 	"strings"
 	"testing"
 
@@ -31,6 +32,12 @@ func runCall(t *testing.T, executor *Executor, script string) harnessrunner.Resu
 // any launch — after its guards admitted the genie caller, not denied it.
 func TestGovernedDelegateRunsUncontained(t *testing.T) {
 	executor, _ := genieDelegateHarness(t, "nosuchtool:m")
+	// The first bashy delegate in an empty home compiles its adapter, which
+	// can take longer than the executor's own limit. That build is not what
+	// this test times, so it happens here.
+	if out, err := exec.Command("bashy", "delegate", "--help").CombinedOutput(); err != nil {
+		t.Fatalf("build the delegate adapter: %v\n%s", err, out)
+	}
 	result := runCall(t, executor, "bashy delegate --json --agent nosuchtool:m --timeout 30s 'review'")
 	if result.Protocol != "ok" {
 		t.Fatalf("delegate protocol = %q/%q", result.Protocol, result.Outcome)
