@@ -143,9 +143,9 @@ require (
 	github.com/prometheus/procfs v0.20.1 // indirect
 	github.com/prometheus/statsd_exporter v0.29.0 // indirect
 	github.com/qiangli/gfy v0.0.0-20261121101804-aab4f6fad5be // indirect
-	github.com/qiangli/yoke/pkg/core v0.0.0-20261223204009-176e5c0aac6c // indirect
-	github.com/qiangli/yoke/pkg/llmgw v0.0.0-20261223204009-176e5c0aac6c // indirect
-	github.com/qiangli/yoke/pkg/provider v0.0.0-20261223204009-176e5c0aac6c // indirect
+	github.com/qiangli/yoke/pkg/core v0.0.0-20261224084518-290823a104cc // indirect
+	github.com/qiangli/yoke/pkg/llmgw v0.0.0-20261224084518-290823a104cc // indirect
+	github.com/qiangli/yoke/pkg/provider v0.0.0-20261224084518-290823a104cc // indirect
 	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
 	github.com/richardlehane/mscfb v1.0.8 // indirect
 	github.com/richardlehane/msoleps v1.0.6 // indirect
@@ -210,7 +210,7 @@ require (
 
 // coreutils' own goawk replace does not propagate across modules, and
 // upstream goawk v1.31.0 has no `regex` package — cmds/awk needs the fork.
-replace github.com/benhoyt/goawk => github.com/qiangli/coreutils/third_party/goawk v0.0.0-20261217083259-697871a54b90
+replace github.com/benhoyt/goawk => github.com/qiangli/coreutils/third_party/goawk v0.0.0-20261224084039-757e8d186cd6
 
 exclude (
 	google.golang.org/genproto v0.0.0-20200804131852-c06518451d9c
@@ -223,23 +223,23 @@ replace github.com/qiangli/ycode/examples/genie v0.0.0 => ./examples/genie
 
 // S407.6: preserve v0.0.27 TUI widths without constructing Unicode LUTs at
 // process startup (the same fork pinned by Bashy's one-file shell).
-replace github.com/mattn/go-runewidth => github.com/qiangli/yoke/external/runewidth v0.0.0-20261223204009-176e5c0aac6c
+replace github.com/mattn/go-runewidth => github.com/qiangli/yoke/external/runewidth v0.0.0-20261224084518-290823a104cc
 
 replace github.com/odvcencio/gotreesitter => github.com/qiangli/gotreesitter v0.0.0-20261121101804-5522e72a297d
 
-replace github.com/go-git/go-billy/v5 => github.com/qiangli/yoke/external/go-billy v0.0.0-20261223204009-176e5c0aac6c
+replace github.com/go-git/go-billy/v5 => github.com/qiangli/yoke/external/go-billy v0.0.0-20261224084518-290823a104cc
 
-replace github.com/hashicorp/go-multierror => github.com/qiangli/yoke/external/multierror v0.0.0-20261223204009-176e5c0aac6c
+replace github.com/hashicorp/go-multierror => github.com/qiangli/yoke/external/multierror v0.0.0-20261224084518-290823a104cc
 
-replace github.com/hashicorp/errwrap => github.com/qiangli/yoke/external/errwrap v0.0.0-20261223204009-176e5c0aac6c
+replace github.com/hashicorp/errwrap => github.com/qiangli/yoke/external/errwrap v0.0.0-20261224084518-290823a104cc
 
-replace github.com/cyphar/filepath-securejoin => github.com/qiangli/yoke/external/securejoin v0.0.0-20261223204009-176e5c0aac6c
+replace github.com/cyphar/filepath-securejoin => github.com/qiangli/yoke/external/securejoin v0.0.0-20261224084518-290823a104cc
 
 require (
 	charm.land/bubbles/v2 v2.2.1
 	charm.land/bubbletea/v2 v2.0.9
 	charm.land/lipgloss/v2 v2.0.6
-	github.com/bashsharp/bashsharp v0.0.0-20261221153238-056dee67ae88
+	github.com/bashsharp/bashsharp v0.0.0-20261224084146-de86ae4e4260
 	github.com/blevesearch/bleve/v2 v2.5.7
 	github.com/bmatcuk/doublestar/v4 v4.10.0
 	github.com/creack/pty/v2 v2.0.1
@@ -251,11 +251,11 @@ require (
 	github.com/nats-io/nats.go v1.50.0
 	github.com/philippgille/chromem-go v0.7.0
 	github.com/qiangli/aperio v0.0.0-20260506091308-bb748c16502c
-	github.com/qiangli/bash v0.0.0-20261219014452-14c66c82b02c
+	github.com/qiangli/bash v0.0.0-20261224055335-b4ef522fb7ab
 	github.com/qiangli/bonsai v0.0.0-20261123172747-32d78887eb27
-	github.com/qiangli/coreutils v0.0.0-20261221145356-8c85563050df
+	github.com/qiangli/coreutils v0.0.0-20261224084039-757e8d186cd6
 	github.com/qiangli/ycode/examples/genie v0.0.0
-	github.com/qiangli/yoke v0.0.0-20261223204009-176e5c0aac6c
+	github.com/qiangli/yoke v0.0.0-20261224084518-290823a104cc
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.0.10
 	go.etcd.io/bbolt v1.5.0
@@ -291,4 +291,4 @@ replace github.com/hashicorp/yamux => github.com/qiangli/yamux v0.1.0
 
 replace github.com/libp2p/go-yamux/v5 => github.com/qiangli/yamux/v5 v5.0.1-0.20261121101804-2fc3d8a5d2f2
 
-replace github.com/qiangli/yoke/pkg/oci => github.com/qiangli/yoke/pkg/oci v0.0.0-20261223204009-176e5c0aac6c
+replace github.com/qiangli/yoke/pkg/oci => github.com/qiangli/yoke/pkg/oci v0.0.0-20261224084518-290823a104cc
