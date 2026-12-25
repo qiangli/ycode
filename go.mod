@@ -69,7 +69,6 @@ require (
 	github.com/clipperhouse/uax29/v2 v2.7.0 // indirect
 	github.com/cloudflare/circl v1.6.3 // indirect
 	github.com/coder/acp-go-sdk v0.13.5 // indirect
-	github.com/creack/pty/v2 v2.0.1 // indirect
 	github.com/dgraph-io/badger/v4 v4.9.1 // indirect
 	github.com/dgraph-io/ristretto/v2 v2.4.0 // indirect
 	github.com/dgraph-io/simdjson-go v0.3.0 // indirect
@@ -143,9 +142,9 @@ require (
 	github.com/prometheus/procfs v0.20.1 // indirect
 	github.com/prometheus/statsd_exporter v0.29.0 // indirect
 	github.com/qiangli/gfy v0.0.0-20261121101804-aab4f6fad5be // indirect
-	github.com/qiangli/yoke/pkg/core v0.0.0-20261225011517-60c68dfe1940 // indirect
-	github.com/qiangli/yoke/pkg/llmgw v0.0.0-20261225011517-60c68dfe1940 // indirect
-	github.com/qiangli/yoke/pkg/provider v0.0.0-20261225011517-60c68dfe1940 // indirect
+	github.com/qiangli/yoke/pkg/core v0.0.0-20261225092837-a8f028d47682 // indirect
+	github.com/qiangli/yoke/pkg/llmgw v0.0.0-20261225092837-a8f028d47682 // indirect
+	github.com/qiangli/yoke/pkg/provider v0.0.0-20261225092837-a8f028d47682 // indirect
 	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
 	github.com/richardlehane/mscfb v1.0.8 // indirect
 	github.com/richardlehane/msoleps v1.0.6 // indirect
@@ -253,9 +252,9 @@ require (
 	github.com/qiangli/aperio v0.0.0-20260506091308-bb748c16502c
 	github.com/qiangli/bash v0.0.0-20261224190147-709d021bab7f
 	github.com/qiangli/bonsai v0.0.0-20261123172747-32d78887eb27
-	github.com/qiangli/coreutils v0.0.0-20261224192402-a6b90657c72b
+	github.com/qiangli/coreutils v0.0.0-20261225064100-1df64ee8fb6d
 	github.com/qiangli/ycode/examples/genie v0.0.0
-	github.com/qiangli/yoke v0.0.0-20261225011517-60c68dfe1940
+	github.com/qiangli/yoke v0.0.0-20261225092837-a8f028d47682
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.0.10
 	go.etcd.io/bbolt v1.5.0
@@ -291,4 +290,4 @@ replace github.com/hashicorp/yamux => github.com/qiangli/yamux v0.1.0
 
 replace github.com/libp2p/go-yamux/v5 => github.com/qiangli/yamux/v5 v5.0.1-0.20261121101804-2fc3d8a5d2f2
 
-replace github.com/qiangli/yoke/pkg/oci => github.com/qiangli/yoke/pkg/oci v0.0.0-20261225011517-60c68dfe1940
+replace github.com/qiangli/yoke/pkg/oci => github.com/qiangli/yoke/pkg/oci v0.0.0-20261225092837-a8f028d47682
