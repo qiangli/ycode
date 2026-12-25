@@ -29,5 +29,6 @@ func isolateHome(t *testing.T) string {
 		})
 	})
 	t.Setenv("HOME", home)
+	t.Setenv("BASHY_HOME", filepath.Join(home, ".bashy")) // sessions live here
 	return home
 }
