@@ -18,7 +18,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/creack/pty/v2"
+	"github.com/creack/pty"
 
 	"github.com/qiangli/ycode/internal/api"
 	harnesscli "github.com/qiangli/ycode/internal/harness/cli"

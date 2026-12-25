@@ -69,7 +69,7 @@ require (
 	github.com/clipperhouse/uax29/v2 v2.7.0 // indirect
 	github.com/cloudflare/circl v1.6.3 // indirect
 	github.com/coder/acp-go-sdk v0.13.5 // indirect
-	github.com/creack/pty v1.1.24 // indirect
+	github.com/creack/pty/v2 v2.0.1 // indirect
 	github.com/dgraph-io/badger/v4 v4.9.1 // indirect
 	github.com/dgraph-io/ristretto/v2 v2.4.0 // indirect
 	github.com/dgraph-io/simdjson-go v0.3.0 // indirect
@@ -242,7 +242,7 @@ require (
 	github.com/bashsharp/bashsharp v0.0.0-20261224192429-26c1fab724a6
 	github.com/blevesearch/bleve/v2 v2.5.7
 	github.com/bmatcuk/doublestar/v4 v4.10.0
-	github.com/creack/pty/v2 v2.0.1
+	github.com/creack/pty v1.1.25-0.20260601142114-9246436fffe8
 	github.com/dgraph-io/dgo/v250 v250.0.0
 	github.com/dhnt/dhnt v0.2.0-alpha.3.0.20260619230448-ddbed43582c0
 	github.com/google/uuid v1.6.0

@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/creack/pty/v2"
+	"github.com/creack/pty"
 
 	public "github.com/qiangli/ycode/pkg/ycode"
 )

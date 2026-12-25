@@ -13,7 +13,7 @@ import (
 	"sync"
 	"syscall"
 
-	"github.com/creack/pty/v2"
+	"github.com/creack/pty"
 	"golang.org/x/term"
 )
 
