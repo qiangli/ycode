@@ -414,24 +414,31 @@ func (s *ptyScreen) text() string {
 	return ansiSequence.ReplaceAllString(s.raw.String(), "")
 }
 
-func (s *ptyScreen) waitCount(want string, count int, timeout time.Duration) bool {
-	deadline := time.Now().Add(timeout)
-	for time.Now().Before(deadline) {
-		if strings.Count(s.text(), want) >= count {
+func (s *ptyScreen) waitUntil(ctx context.Context, eof <-chan struct{}, match func(string) bool) bool {
+	ticker := time.NewTicker(20 * time.Millisecond)
+	defer ticker.Stop()
+	for {
+		if match(s.text()) {
 			return true
 		}
-		time.Sleep(20 * time.Millisecond)
+		select {
+		case <-eof:
+			return match(s.text())
+		case <-ctx.Done():
+			return match(s.text())
+		case <-ticker.C:
+		}
 	}
-	return false
+}
+
+func (s *ptyScreen) waitCount(want string, count int, timeout time.Duration) bool {
+	ctx, cancel := context.WithTimeout(context.Background(), timeout)
+	defer cancel()
+	return s.waitUntil(ctx, nil, func(text string) bool { return strings.Count(text, want) >= count })
 }
 
 func (s *ptyScreen) waitFor(want string, timeout time.Duration) bool {
-	deadline := time.Now().Add(timeout)
-	for time.Now().Before(deadline) {
-		if strings.Contains(s.text(), want) {
-			return true
-		}
-		time.Sleep(20 * time.Millisecond)
-	}
-	return false
+	ctx, cancel := context.WithTimeout(context.Background(), timeout)
+	defer cancel()
+	return s.waitUntil(ctx, nil, func(text string) bool { return strings.Contains(text, want) })
 }

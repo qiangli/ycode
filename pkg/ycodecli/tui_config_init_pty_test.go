@@ -5,6 +5,7 @@ package ycodecli
 // Sprint: #387; Story: #1625; Story-ID: 27b3dfdf7e76
 
 import (
+	"context"
 	"io"
 	"os"
 	"os/exec"
@@ -52,6 +53,9 @@ type ptyRun struct {
 	command *exec.Cmd
 	term    *os.File
 	screen  *ptyScreen
+	eof     chan struct{}
+	done    chan struct{}
+	waitErr error
 }
 
 func startTUIOverPTY(t *testing.T, workdir, home, fixture, args string) *ptyRun {
@@ -63,27 +67,57 @@ func startTUIOverPTY(t *testing.T, workdir, home, fixture, args string) *ptyRun 
 	if err != nil {
 		t.Fatal(err)
 	}
+	run := &ptyRun{
+		t:       t,
+		command: command,
+		term:    terminal,
+		screen:  &ptyScreen{},
+		eof:     make(chan struct{}),
+		done:    make(chan struct{}),
+	}
+	go func() {
+		_, _ = io.Copy(run.screen, terminal)
+		close(run.eof)
+	}()
+	go func() {
+		run.waitErr = command.Wait()
+		close(run.done)
+	}()
 	t.Cleanup(func() {
 		_ = terminal.Close()
 		if command.Process != nil {
 			_ = command.Process.Kill()
 		}
+		<-run.done
+		<-run.eof
 	})
-	run := &ptyRun{t: t, command: command, term: terminal, screen: &ptyScreen{}}
-	go func() { _, _ = io.Copy(run.screen, terminal) }()
 	return run
+}
+
+func ptyWaitContext(t *testing.T) (context.Context, context.CancelFunc) {
+	if deadline, ok := t.Deadline(); ok {
+		if margin := deadline.Add(-2 * time.Second); time.Now().Before(margin) {
+			return context.WithDeadline(t.Context(), margin)
+		}
+		return context.WithDeadline(t.Context(), deadline)
+	}
+	return context.WithCancel(t.Context())
 }
 
 func (r *ptyRun) expect(step, want string) {
 	r.t.Helper()
-	if !r.screen.waitFor(want, 15*time.Second) {
+	ctx, cancel := ptyWaitContext(r.t)
+	defer cancel()
+	if !r.screen.waitUntil(ctx, r.eof, func(text string) bool { return strings.Contains(text, want) }) {
 		r.t.Fatalf("%s: %q never appeared; screen:\n%s", step, want, r.screen.text())
 	}
 }
 
 func (r *ptyRun) expectCount(step, want string, n int) {
 	r.t.Helper()
-	if !r.screen.waitCount(want, n, 15*time.Second) {
+	ctx, cancel := ptyWaitContext(r.t)
+	defer cancel()
+	if !r.screen.waitUntil(ctx, r.eof, func(text string) bool { return strings.Count(text, want) >= n }) {
 		r.t.Fatalf("%s: %q did not appear %d times; screen:\n%s", step, want, n, r.screen.text())
 	}
 }
@@ -99,14 +133,14 @@ func (r *ptyRun) quit() {
 	r.t.Helper()
 	r.line("/quit")
 	r.expect("helper exit", "TUI-EXIT ok")
-	done := make(chan error, 1)
-	go func() { done <- r.command.Wait() }()
+	ctx, cancel := ptyWaitContext(r.t)
+	defer cancel()
 	select {
-	case err := <-done:
-		if err != nil {
-			r.t.Fatalf("helper: %v\n%s", err, r.screen.text())
+	case <-r.done:
+		if r.waitErr != nil {
+			r.t.Fatalf("helper: %v\n%s", r.waitErr, r.screen.text())
 		}
-	case <-time.After(10 * time.Second):
+	case <-ctx.Done():
 		r.t.Fatalf("helper did not exit after /quit:\n%s", r.screen.text())
 	}
 }
