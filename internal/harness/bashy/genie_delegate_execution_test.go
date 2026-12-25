@@ -32,6 +32,13 @@ func runCall(t *testing.T, executor *Executor, script string) harnessrunner.Resu
 // any launch — after its guards admitted the genie caller, not denied it.
 func TestGovernedDelegateRunsUncontained(t *testing.T) {
 	executor, _ := genieDelegateHarness(t, "nosuchtool:m")
+	// A released bashy starts its daily update check in the background when a
+	// home is new. The check outlives the command and wrote into this home
+	// while the test removed it. The setting is stored in the home because the
+	// executor passes only the variables its YAML names.
+	if out, err := exec.Command("bashy", "self", "update", "--mode", "off").CombinedOutput(); err != nil {
+		t.Fatalf("turn the update check off: %v\n%s", err, out)
+	}
 	// The first bashy delegate in an empty home compiles its adapter, which
 	// can take longer than the executor's own limit. That build is not what
 	// this test times, so it happens here.
