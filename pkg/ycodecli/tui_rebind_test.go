@@ -46,7 +46,8 @@ func rebindHost(t *testing.T, fixture string, provider *tuiProvider) *tuiHost {
 // answer runs one turn to its end and returns the streamed answer text.
 func answer(t *testing.T, host *tuiHost, session, text string) (string, error) {
 	t.Helper()
-	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+	// A cold home can require several sequential CLI calls in one turn.
+	ctx, cancel := context.WithTimeout(t.Context(), time.Minute)
 	defer cancel()
 	stream, err := host.Turn(ctx, session, text)
 	if err != nil {
@@ -71,11 +72,57 @@ func answer(t *testing.T, host *tuiHost, session, text string) (string, error) {
 			failure = string(ev.Data)
 		}
 	}
-	host.Settle(ctx, session)
+	err = settleAnswer(ctx, session, host.Settle)
 	if failure != "" {
-		return out.String(), errors.New(failure)
+		err = errors.Join(errors.New(failure), err)
 	}
-	return out.String(), nil
+	return out.String(), err
+}
+
+func settleAnswer(ctx context.Context, session string, settle func(context.Context, string) bool) error {
+	// The event stream can close before the harness has stopped its tool.
+	// Give cleanup its own deadline even if the turn already timed out.
+	drain, cancel := context.WithTimeout(context.WithoutCancel(ctx), 20*time.Second)
+	defer cancel()
+	if !settle(drain, session) {
+		return errors.Join(ctx.Err(), errors.New("turn did not settle for session "+session), drain.Err())
+	}
+	return ctx.Err()
+}
+
+func TestSettleAnswerRequiresIdleTurn(t *testing.T) {
+	for _, tc := range []struct {
+		name             string
+		expired, settled bool
+	}{
+		{"still running", false, false},
+		{"deadline during turn", true, true},
+		{"deadline and still running", true, false},
+		{"finished", false, true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ctx := t.Context()
+			if tc.expired {
+				var cancel context.CancelFunc
+				ctx, cancel = context.WithDeadline(ctx, time.Now().Add(-time.Second))
+				defer cancel()
+			}
+			called := false
+			err := settleAnswer(ctx, "turn", func(drain context.Context, session string) bool {
+				called = true
+				if deadline, ok := drain.Deadline(); !ok || drain.Err() != nil || time.Until(deadline) > time.Minute || session != "turn" {
+					t.Error("settlement needs its own live, bounded context for this session")
+				}
+				return tc.settled
+			})
+			if !called || (err == nil) != (tc.settled && !tc.expired) {
+				t.Fatalf("called=%t, error=%v", called, err)
+			}
+			if tc.expired && !errors.Is(err, context.DeadlineExceeded) {
+				t.Fatalf("lost turn deadline: %v", err)
+			}
+		})
+	}
 }
 
 // TestResumeAcrossConfigNeverMixesHistory is the review blocker: after
