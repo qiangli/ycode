@@ -252,9 +252,9 @@ require (
 	github.com/qiangli/aperio v0.0.0-20260506091308-bb748c16502c
 	github.com/qiangli/bash v0.0.0-20261224190147-709d021bab7f
 	github.com/qiangli/bonsai v0.0.0-20261123172747-32d78887eb27
-	github.com/qiangli/coreutils v0.0.0-20261225064100-1df64ee8fb6d
+	github.com/qiangli/coreutils v0.0.0-20261226112355-64c13de86627
 	github.com/qiangli/ycode/examples/genie v0.0.0
-	github.com/qiangli/yoke v0.0.0-20261226091806-47db11ec0860
+	github.com/qiangli/yoke v0.0.0-20261226124047-1daa2ae6e63f
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.0.10
 	go.etcd.io/bbolt v1.5.0
