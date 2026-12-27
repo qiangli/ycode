@@ -429,6 +429,8 @@ github.com/BurntSushi/toml v1.6.0/go.mod h1:ukJfTF/6rtPPRCnwkur4qwRxa8vTRFBF0uk2
 github.com/BurntSushi/xgb v0.0.0-20160522181843-27f122750802/go.mod h1:IVnqGOEym/WlBOVXweHU+Q+/VP0lqqI8lqeDx9IjBqo=
 github.com/DATA-DOG/go-sqlmock v1.5.2 h1:OcvFkGmslmlZibjAjaHm3L//6LiuBgolP7OputlJIzU=
 github.com/DATA-DOG/go-sqlmock v1.5.2/go.mod h1:88MAG/4G7SMwSE3CeA0ZKzrT5CiOU3OJ+JlNzwDqpNU=
+github.com/GehirnInc/crypt v0.0.0-20230320061759-8cc1b52080c5 h1:IEjq88XO4PuBDcvmjQJcQGg+w+UaafSy8G5Kcb5tBhI=
+github.com/GehirnInc/crypt v0.0.0-20230320061759-8cc1b52080c5/go.mod h1:exZ0C/1emQJAw5tHOaUDyY1ycttqBAPcxuzf7QbY6ec=
 github.com/GoogleCloudPlatform/grpc-gcp-go/grpcgcp v1.6.0/go.mod h1:I7kE2kM3qCr9QPT4cU4cCFYkEpVyVr16YOGUHzy+nR0=
 github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp v1.24.0/go.mod h1:p2puVVSKjQ84Qb1gzw2XHLs34WQyHTYFZLaVxypAFYs=
 github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp v1.24.1/go.mod h1:itPGVDKf9cC/ov4MdvJ2QZ0khw4bfoo9jzwTJlaxy2k=
@@ -1461,8 +1463,8 @@ github.com/qiangli/readline v0.1.4-0.20261121101804-6ed12265d8dd h1:Wglq9xjlWIA4
 github.com/qiangli/readline v0.1.4-0.20261121101804-6ed12265d8dd/go.mod h1:cQLXd6QQf79CZjUvOIa/ToSJ0+XoKkTCgc9dMuYLrCs=
 github.com/qiangli/sqlite v1.50.2-0.20261018085128-5fb52bf328cb h1:LLfdQXY/uXHpJm9eYP0sdcFg4IHQHzIOUwslX9TpqxI=
 github.com/qiangli/sqlite v1.50.2-0.20261018085128-5fb52bf328cb/go.mod h1:tcNzv5p84E0skkmJn038y+hWJbLQXQqEnQfeh5r2JLM=
-github.com/qiangli/yoke v0.0.0-20261227034042-cd49d0a5c169 h1:aKQfkZWEdge5tOXpwMgbkr4ae+Vz/pKiBl7UEBa9iD8=
-github.com/qiangli/yoke v0.0.0-20261227034042-cd49d0a5c169/go.mod h1:RXBaEjj7I6nTPBoW+DIi8ZswrHqws+juwmBk1yzHidc=
+github.com/qiangli/yoke v0.0.0-20261227074138-04cfc9c413b0 h1:gPjFeqyLsAVKfcBTv0rIrF4eks43m5eUChUuMhaEVR4=
+github.com/qiangli/yoke v0.0.0-20261227074138-04cfc9c413b0/go.mod h1:RXBaEjj7I6nTPBoW+DIi8ZswrHqws+juwmBk1yzHidc=
 github.com/qiangli/yoke/external/go-billy v0.0.0-20261226210835-0435cbe6a378 h1:OJTmxhqHUxTCtlpkaKaKCtxKTa62N45pPr8UV5wTiXk=
 github.com/qiangli/yoke/external/go-billy v0.0.0-20261226210835-0435cbe6a378/go.mod h1:Q0Q5T6VFoIzC2QCjcH2DnKhvD6lvneoJKxG0TYasq8E=
 github.com/qiangli/yoke/external/multierror v0.0.0-20261226210835-0435cbe6a378/go.mod h1:koKm/FhUX+X74g9NuiShrwvEGksSvh8GWnjonftUyRI=
