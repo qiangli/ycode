@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/qiangli/ycode/internal/api"
 	harnessbashy "github.com/qiangli/ycode/internal/harness/bashy"
@@ -87,6 +88,7 @@ type Harness struct {
 
 	mu     sync.Mutex
 	active map[string]*activeRun
+	closed bool
 }
 
 type activeRun struct {
@@ -287,6 +289,9 @@ func (h *Harness) run(ctx context.Context, request RunRequest, prepare func() er
 	}
 	h.mu.Lock()
 	defer h.mu.Unlock()
+	if h.closed {
+		return nil, errors.New("harness is closed; load the configuration again to run a turn")
+	}
 	var releaseLock = func() {}
 	var err error
 	if !request.Aside {
@@ -504,7 +509,35 @@ func (h *Harness) Payload(ref string) ([]byte, error) {
 	return h.payloads.Get(ref)
 }
 
-func (h *Harness) Close() error { return nil }
+// closeWait bounds Close: a turn whose tool ignores its cancellation must not
+// hold the program open for ever.
+const closeWait = 15 * time.Second
+
+// Close refuses new turns, cancels the running ones and waits until each has
+// stored its last event. Nothing is written once it returns without an error.
+func (h *Harness) Close() error {
+	if h == nil {
+		return nil
+	}
+	h.mu.Lock()
+	h.closed = true
+	runs := make([]*activeRun, 0, len(h.active))
+	for _, run := range h.active {
+		run.cancel()
+		runs = append(runs, run)
+	}
+	h.mu.Unlock()
+	limit := time.NewTimer(closeWait)
+	defer limit.Stop()
+	for _, run := range runs {
+		select {
+		case <-run.done:
+		case <-limit.C:
+			return fmt.Errorf("a turn did not stop within %s of being cancelled; it may still write to %s", closeWait, h.control)
+		}
+	}
+	return nil
+}
 
 func (h *Harness) stream(ctx context.Context, sessionID, runID string, next uint64, active *activeRun) <-chan Event {
 	out := make(chan Event, 32)
