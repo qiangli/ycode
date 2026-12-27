@@ -254,7 +254,7 @@ require (
 	github.com/qiangli/bonsai v0.0.0-20261123172747-32d78887eb27
 	github.com/qiangli/coreutils v0.0.0-20261226112355-64c13de86627
 	github.com/qiangli/ycode/examples/genie v0.0.0
-	github.com/qiangli/yoke v0.0.0-20261227000424-c6d58b5e6a06
+	github.com/qiangli/yoke v0.0.0-20261227033222-879fd48f0721
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.0.10
 	go.etcd.io/bbolt v1.5.0
