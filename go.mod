@@ -7,7 +7,7 @@ toolchain go1.27.5
 // yoke's files panel uses the maintained File Browser (module
 // github.com/gtsteffaniak/filebrowser/backend, qiangli/filebrowser-quantum fork,
 // fbembed branch).
-replace github.com/gtsteffaniak/filebrowser/backend => github.com/qiangli/filebrowser-quantum/backend v0.0.0-20261115042727-40f3c84d55a9
+replace github.com/gtsteffaniak/filebrowser/backend => github.com/qiangli/filebrowser-quantum/backend v0.0.0-20261226194652-6837a024c804
 
 replace github.com/ergochat/readline => github.com/qiangli/readline v0.1.4-0.20261121101804-6ed12265d8dd
 
@@ -254,7 +254,7 @@ require (
 	github.com/qiangli/bonsai v0.0.0-20261123172747-32d78887eb27
 	github.com/qiangli/coreutils v0.0.0-20261226112355-64c13de86627
 	github.com/qiangli/ycode/examples/genie v0.0.0
-	github.com/qiangli/yoke v0.0.0-20261227033222-879fd48f0721
+	github.com/qiangli/yoke v0.0.0-20261227034042-cd49d0a5c169
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.0.10
 	go.etcd.io/bbolt v1.5.0
