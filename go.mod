@@ -142,7 +142,7 @@ require (
 	github.com/prometheus/procfs v0.20.1 // indirect
 	github.com/prometheus/statsd_exporter v0.29.0 // indirect
 	github.com/qiangli/gfy v0.0.0-20261121101804-aab4f6fad5be // indirect
-	github.com/qiangli/yoke/pkg/core v0.0.0-20261227183629-9c10d41a01c8 // indirect
+	github.com/qiangli/yoke/pkg/core v0.0.0-20261228013610-8aeb9816b1a0 // indirect
 	github.com/qiangli/yoke/pkg/llmgw v0.0.0-20261226210835-0435cbe6a378 // indirect
 	github.com/qiangli/yoke/pkg/provider v0.0.0-20261226210835-0435cbe6a378 // indirect
 	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
@@ -209,7 +209,7 @@ require (
 
 // coreutils' own goawk replace does not propagate across modules, and
 // upstream goawk v1.31.0 has no `regex` package — cmds/awk needs the fork.
-replace github.com/benhoyt/goawk => github.com/qiangli/coreutils/third_party/goawk v0.0.0-20261225064100-1df64ee8fb6d
+replace github.com/benhoyt/goawk => github.com/qiangli/coreutils/third_party/goawk v0.0.0-20261227184248-bf5bb226857d
 
 exclude (
 	google.golang.org/genproto v0.0.0-20200804131852-c06518451d9c
@@ -250,11 +250,11 @@ require (
 	github.com/nats-io/nats.go v1.50.0
 	github.com/philippgille/chromem-go v0.7.0
 	github.com/qiangli/aperio v0.0.0-20260506091308-bb748c16502c
-	github.com/qiangli/bash v0.0.0-20261227161838-bb65451f44b0
+	github.com/qiangli/bash v0.0.0-20261227234503-0672f3f70ef1
 	github.com/qiangli/bonsai v0.0.0-20261123172747-32d78887eb27
-	github.com/qiangli/coreutils v0.0.0-20261226112355-64c13de86627
+	github.com/qiangli/coreutils v0.0.0-20261227184248-bf5bb226857d
 	github.com/qiangli/ycode/examples/genie v0.0.0
-	github.com/qiangli/yoke v0.0.0-20261227183629-9c10d41a01c8
+	github.com/qiangli/yoke v0.0.0-20261228013610-8aeb9816b1a0
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/pflag v1.0.10
 	go.etcd.io/bbolt v1.5.0
@@ -291,3 +291,5 @@ replace github.com/hashicorp/yamux => github.com/qiangli/yamux v0.1.0
 replace github.com/libp2p/go-yamux/v5 => github.com/qiangli/yamux/v5 v5.0.1-0.20261121101804-2fc3d8a5d2f2
 
 replace github.com/qiangli/yoke/pkg/oci => github.com/qiangli/yoke/pkg/oci v0.0.0-20261226210835-0435cbe6a378
+
+replace github.com/go-git/go-git/v5 => github.com/qiangli/yoke/external/go-git v0.0.0-20261228013610-8aeb9816b1a0
