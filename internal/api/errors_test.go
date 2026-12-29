@@ -175,6 +175,14 @@ func TestClassifyError(t *testing.T) {
 			wantAction: ActionAbort,
 		},
 		{
+			// Z.ai's answer when the plan is used up, measured 2026-12-29.
+			name:       "429 plan limit exhausted",
+			statusCode: 429,
+			body:       `{"error":{"code":"1310","message":"Weekly/Monthly Limit Exhausted. Your limit will reset at 2026-12-30 04:54:13"}}`,
+			wantReason: ReasonBilling,
+			wantAction: ActionAbort,
+		},
+		{
 			// A rejected key is PERMANENT: no retry, cooldown, or rotation can
 			// make it valid again. Fail fast (Abort), never ActionRotateKey.
 			name:       "401 with invalid key",

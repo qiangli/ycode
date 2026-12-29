@@ -217,6 +217,12 @@ func ClassifyError(statusCode int, body string) FailoverReason {
 		// "all providers failed" collapse — fail fast instead.
 		return ReasonAuthPermanent
 
+	case statusCode == 429 && strings.Contains(bodyLower, "limit exhausted"):
+		// A used-up plan (Z.ai code 1310, "Weekly/Monthly Limit Exhausted. Your
+		// limit will reset at ..."): it comes back in days, not seconds. Retrying
+		// it only hid the message and its reset time.
+		return ReasonBilling
+
 	case statusCode == 429:
 		return ReasonRateLimit
 
