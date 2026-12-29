@@ -81,8 +81,14 @@ func (r *acpRunner) Run(ctx context.Context, req coreacp.TurnRequest) (coreacp.T
 			}
 			response.Text = string(content)
 		}
-		if item.Type == "turn.failed" {
-			return coreacp.TurnResponse{}, errors.New("ACP harness turn failed")
+		if item.Type == "turn.failed" && ctx.Err() == nil {
+			var body struct {
+				Error string `json:"error"`
+			}
+			if json.Unmarshal(item.Data, &body) != nil || body.Error == "" {
+				body.Error = "no reason recorded"
+			}
+			return coreacp.TurnResponse{}, fmt.Errorf("the turn failed: %s", body.Error)
 		}
 	}
 	if err := ctx.Err(); err != nil {

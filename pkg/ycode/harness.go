@@ -420,7 +420,7 @@ func (h *Harness) run(ctx context.Context, request RunRequest, prepare func() er
 		close(active.done)
 		h.mu.Unlock()
 	}()
-	return h.stream(ctx, request.SessionID, request.RunID, start, active), nil
+	return h.stream(ctx, request.SessionID, request.RunID, start, active, true), nil
 }
 
 // Fork durably derives a child session from a completed parent turn boundary.
@@ -499,7 +499,7 @@ func (h *Harness) Resume(ctx context.Context, request ResumeRequest) (<-chan Eve
 	if err != nil {
 		return nil, err
 	}
-	return h.stream(ctx, request.SessionID, request.RunID, start, active), nil
+	return h.stream(ctx, request.SessionID, request.RunID, start, active, false), nil
 }
 
 func (h *Harness) Payload(ref string) ([]byte, error) {
@@ -539,7 +539,11 @@ func (h *Harness) Close() error {
 	return nil
 }
 
-func (h *Harness) stream(ctx context.Context, sessionID, runID string, next uint64, active *activeRun) <-chan Event {
+// stream reports a run's events. With ownsRun, ctx is the run's own: ending it
+// stops the run, and the stream closes only when the run has given back its
+// session, so that a caller may start the next turn at once. closeWait bounds
+// that, for a tool that ignores its cancellation.
+func (h *Harness) stream(ctx context.Context, sessionID, runID string, next uint64, active *activeRun, ownsRun bool) <-chan Event {
 	out := make(chan Event, 32)
 	updates, cancelWatch := h.events.Watch()
 	go func() {
@@ -550,6 +554,12 @@ func (h *Harness) stream(ctx context.Context, sessionID, runID string, next uint
 			next = sendReplay(ctx, out, h.eventPath, sessionID, runID, next)
 			select {
 			case <-ctx.Done():
+				if ownsRun {
+					select {
+					case <-done:
+					case <-time.After(closeWait):
+					}
+				}
 				return
 			case <-done:
 				// Completion closes only after the final append is fsynced. Replay

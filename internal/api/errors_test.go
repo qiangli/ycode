@@ -167,6 +167,14 @@ func TestClassifyError(t *testing.T) {
 		wantAction RecoveryAction
 	}{
 		{
+			// DeepSeek's answer for an account without credit.
+			name:       "402 payment required",
+			statusCode: 402,
+			body:       `{"error":{"message":"Insufficient Balance","type":"unknown_error"}}`,
+			wantReason: ReasonBilling,
+			wantAction: ActionAbort,
+		},
+		{
 			// A rejected key is PERMANENT: no retry, cooldown, or rotation can
 			// make it valid again. Fail fast (Abort), never ActionRotateKey.
 			name:       "401 with invalid key",

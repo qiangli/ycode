@@ -204,6 +204,11 @@ func ClassifyError(statusCode int, body string) FailoverReason {
 		(strings.Contains(bodyLower, "billing") || strings.Contains(bodyLower, "payment")):
 		return ReasonBilling
 
+	case statusCode == 402:
+		// Payment required: no retry adds credit to the account. As "unknown" it
+		// was retried for minutes without a word.
+		return ReasonBilling
+
 	case statusCode == 401 || statusCode == 403:
 		// The credential itself is rejected (invalid, expired, or forbidden).
 		// That is PERMANENT: no retry, cooldown, or key rotation can make a

@@ -200,3 +200,26 @@ func serveACPExchange(t *testing.T, request string, factory acpAppFactory) []byt
 	}
 	return line
 }
+
+type failingHarness struct{ *fakeHarness }
+
+func (a failingHarness) Run(_ context.Context, request public.RunRequest) (<-chan public.Event, error) {
+	out := make(chan public.Event, 1)
+	out <- public.Event{Sequence: 1, SessionID: request.SessionID, RunID: request.RunID, Type: "turn.failed", Data: json.RawMessage(`{"error":"API error 402: Insufficient Balance"}`)}
+	close(out)
+	return out, nil
+}
+
+// The client is told why a turn failed, not only that it did.
+func TestACPRunnerReportsWhyATurnFailed(t *testing.T) {
+	app := failingHarness{&fakeHarness{payloads: map[string][]byte{}}}
+	runner := newACPRunner(func(string) (harnessApp, error) { return app, nil }, io.Discard)
+	session, err := runner.NewSession(context.Background(), filepath.Clean(t.TempDir()))
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, err = runner.Run(context.Background(), coreacp.TurnRequest{SessionID: session.ID, Cwd: session.Cwd, Prompt: []coreacp.ContentBlock{coreacp.TextBlock("go")}})
+	if err == nil || !strings.Contains(err.Error(), "Insufficient Balance") {
+		t.Fatalf("error = %v, want the reason", err)
+	}
+}
