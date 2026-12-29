@@ -70,6 +70,9 @@ func Compile(source string, data []byte) (*Document, error) {
 	if err := doc.resolveImports(); err != nil {
 		return nil, located(source, err)
 	}
+	if err := doc.applyPermissionEnv(); err != nil {
+		return nil, located(source, err)
+	}
 	doc.Agents, doc.Pipelines = doc.Spec.Agents, doc.Spec.Pipelines
 	if err := doc.validate(); err != nil {
 		return nil, located(source, err)
@@ -80,6 +83,27 @@ func Compile(source string, data []byte) (*Document, error) {
 	doc.resolveValues()
 	doc.ConfigDigest = doc.graphDigest()
 	return &doc, nil
+}
+
+// PermissionEnv locks a session from outside its document: "read-only" denies
+// every command that does more than read. It can only narrow a document.
+const PermissionEnv = "YCODE_PERMISSION"
+
+func (d *Document) applyPermissionEnv() error {
+	switch v := os.Getenv(PermissionEnv); v {
+	case "":
+		return nil
+	case "read-only":
+	default:
+		return fmt.Errorf("harness: %s=%q is not known; use read-only, or leave it unset", PermissionEnv, v)
+	}
+	lock := PolicyRule{ID: "session-is-read-only", Decision: "deny",
+		Match: PolicyMatch{EffectsAny: []string{"write", "exec", "destroy", "priv", "persist", "cred", "remote", "spend"}}}
+	for name, policy := range d.Spec.Policies {
+		policy.Rules = append([]PolicyRule{lock}, policy.Rules...)
+		d.Spec.Policies[name] = policy
+	}
+	return nil
 }
 
 func (d *Document) resolveValues() {
