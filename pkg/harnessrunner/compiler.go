@@ -173,13 +173,38 @@ func compileScript(script string, intent *Intent) error {
 	return nil
 }
 
+// staticWord returns the text a program receives for word. ok is false when the
+// shell would make something else of it: an expansion, a leading ~ or braces.
 func staticWord(word *syntax.Word) (string, bool) {
 	var b strings.Builder
+	if len(word.Parts) > 0 {
+		if first, ok := word.Parts[0].(*syntax.Lit); ok && strings.HasPrefix(first.Value, "~") {
+			return "<dynamic>", false
+		}
+	}
+	brace := false // an unquoted { was seen: a comma or .. after it makes several words
 	for _, part := range word.Parts {
 		switch value := part.(type) {
 		case *syntax.Lit:
-			b.WriteString(value.Value)
+			text := value.Value
+			for i := 0; i < len(text); i++ {
+				switch c := text[i]; {
+				case c == '\\' && i+1 < len(text):
+					if i++; text[i] != '\n' {
+						b.WriteByte(text[i])
+					}
+					continue
+				case c == '{':
+					brace = true
+				case brace && (c == ',' || strings.HasPrefix(text[i:], "..")):
+					return "<dynamic>", false
+				}
+				b.WriteByte(text[i])
+			}
 		case *syntax.SglQuoted:
+			if value.Dollar && strings.Contains(value.Value, `\`) {
+				return "<dynamic>", false
+			}
 			b.WriteString(value.Value)
 		case *syntax.DblQuoted:
 			for _, quotedPart := range value.Parts {
@@ -187,7 +212,15 @@ func staticWord(word *syntax.Word) (string, bool) {
 				if !ok {
 					return "<dynamic>", false
 				}
-				b.WriteString(literal.Value)
+				text := literal.Value
+				for i := 0; i < len(text); i++ {
+					if text[i] == '\\' && i+1 < len(text) && strings.IndexByte("$`\"\\\n", text[i+1]) >= 0 {
+						if i++; text[i] == '\n' {
+							continue
+						}
+					}
+					b.WriteByte(text[i])
+				}
 			}
 		default:
 			return "<dynamic>", false
