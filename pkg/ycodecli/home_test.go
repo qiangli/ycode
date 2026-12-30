@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -31,4 +32,34 @@ func isolateHome(t *testing.T) string {
 	t.Setenv("HOME", home)
 	t.Setenv("BASHY_HOME", filepath.Join(home, ".bashy")) // sessions live here
 	return home
+}
+
+// waitForKBAdapter joins the asynchronous KB adapter build started by these
+// harness tests before their isolated HOME is removed. The normal adapter
+// command waits for the same build on every supported platform.
+func waitForKBAdapter(t *testing.T) {
+	t.Helper()
+	t.Cleanup(func() {
+		for {
+			cmd := exec.Command("bashy", "kb", "context", "--help")
+			// The genie fixture does not pass these cache overrides to its Bashy child. Join that child's cache, not the
+			// invoking user's potentially different cache.
+			for _, entry := range os.Environ() {
+				key, _, _ := strings.Cut(entry, "=")
+				key = strings.ToUpper(key)
+				if key != "XDG_CACHE_HOME" && key != "BASHY_ADAPTER_CACHE" && key != "BASHY_ADAPTER_BUILD_NOWAIT" {
+					cmd.Env = append(cmd.Env, entry)
+				}
+			}
+			cmd.Env = append(cmd.Env, "BASHY_ADAPTER_BUILD_NOWAIT=")
+			out, err := cmd.CombinedOutput()
+			if exit, ok := err.(*exec.ExitError); ok && exit.ExitCode() == 75 {
+				continue // the adapter command still reports a build in progress
+			}
+			if err != nil {
+				t.Errorf("waiting for KB adapter: %v\n%s", err, out)
+			}
+			return
+		}
+	})
 }

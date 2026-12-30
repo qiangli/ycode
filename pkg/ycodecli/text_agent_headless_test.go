@@ -47,6 +47,7 @@ func TestHeadlessOneShotAssembledPromptInstructsActingNotAsking(t *testing.T) {
 	} {
 		t.Run(profile.name, func(t *testing.T) {
 			isolateHome(t)
+			waitForKBAdapter(t)
 			t.Setenv("BASHY_HOME", t.TempDir())
 			defer llmbudget.SetDefault(llmbudget.New(llmbudget.Config{StatePath: filepath.Join(t.TempDir(), "meter.json")}))()
 			src, err := filepath.Abs(filepath.Join("..", "..", "examples", "genie"))

@@ -189,6 +189,7 @@ func (p *wrongToolProvider) Send(_ context.Context, request *api.Request) (<-cha
 // a protocol error: the adapter admits only bashy.)
 func TestInvalidToolCallIsDeniedNotFatal(t *testing.T) {
 	isolateHome(t)
+	waitForKBAdapter(t)
 	fixture, _ := filepath.Abs(filepath.Join("..", "..", "examples", "genie", "agent.yaml"))
 	provider := &wrongToolProvider{}
 	app, err := openHarnessApplication(fixture, public.WithHarnessProvider("openai", provider))
