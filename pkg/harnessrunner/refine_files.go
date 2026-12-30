@@ -3,6 +3,7 @@ package harnessrunner
 import (
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"strings"
 
 	"github.com/qiangli/yoke/pkg/atlas"
@@ -84,10 +85,35 @@ func (intent *Intent) effectiveCwd() string {
 }
 
 func resolveOperand(intent *Intent, operand string) string {
+	if runtime.GOOS == "windows" {
+		if target, ok := windowsRooted(operand); ok {
+			return canonicalTarget(target)
+		}
+	}
 	if !filepath.IsAbs(operand) {
 		operand = filepath.Join(intent.effectiveCwd(), operand)
 	}
 	return canonicalTarget(operand)
+}
+
+// windowsRooted reads an operand the way the shell does on Windows, where
+// filepath.IsAbs is false for the shell's own spellings of a place outside the
+// working directory: /c/x is C:\x, and /x, \x and c:x are not below the working
+// directory either. Those that name no drive folder keep their spelling, which
+// never matches the workspace root, so they count as outside. ok is false for an
+// operand that is relative to the working directory.
+func windowsRooted(operand string) (target string, ok bool) {
+	slash := func(i int) bool { return operand[i] == '/' || operand[i] == '\\' }
+	letter := func(i int) bool { c := operand[i] | 0x20; return c >= 'a' && c <= 'z' }
+	switch {
+	case len(operand) >= 2 && operand[1] == ':' && letter(0):
+		return operand, true
+	case operand == "" || !slash(0):
+		return "", false
+	case len(operand) >= 2 && letter(1) && (len(operand) == 2 || slash(2)):
+		return strings.ToUpper(operand[1:2]) + ":\\" + strings.TrimLeft(operand[2:], "/\\"), true
+	}
+	return operand, true
 }
 
 func scopeFor(intent *Intent, target string) string {
