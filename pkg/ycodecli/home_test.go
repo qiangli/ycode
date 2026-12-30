@@ -2,12 +2,14 @@ package ycodecli
 
 import (
 	"bytes"
+	"context"
 	"io/fs"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 // isolateHome points HOME at a fresh TempDir for one test. Opening a harness
@@ -40,8 +42,10 @@ func isolateHome(t *testing.T) string {
 func waitForKBAdapter(t *testing.T) {
 	t.Helper()
 	t.Cleanup(func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
+		defer cancel()
 		for {
-			cmd := exec.Command("bashy", "kb", "context", "--help")
+			cmd := exec.CommandContext(ctx, "bashy", "kb", "context", "--help")
 			// The genie fixture does not pass these cache overrides to its Bashy child. Join that child's cache, not the
 			// invoking user's potentially different cache.
 			for _, entry := range os.Environ() {
@@ -53,6 +57,10 @@ func waitForKBAdapter(t *testing.T) {
 			}
 			cmd.Env = append(cmd.Env, "BASHY_ADAPTER_BUILD_NOWAIT=")
 			out, err := cmd.CombinedOutput()
+			if ctx.Err() != nil {
+				t.Errorf("waiting for KB adapter: %v", ctx.Err())
+				return
+			}
 			if exit, ok := err.(*exec.ExitError); ok && exit.ExitCode() == 75 {
 				continue // the adapter command still reports a build in progress
 			}

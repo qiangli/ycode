@@ -34,6 +34,7 @@ func TestTextAgentYcodeAndGenie(t *testing.T) {
 					return nil
 				})
 			})
+			waitForKBAdapter(t)
 			t.Setenv("BASHY_HOME", t.TempDir())
 			meter := filepath.Join(t.TempDir(), "meter.json")
 			defer llmbudget.SetDefault(llmbudget.New(llmbudget.Config{StatePath: meter}))()
