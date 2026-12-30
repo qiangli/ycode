@@ -46,6 +46,7 @@ func waitForKBAdapter(t *testing.T) {
 		defer cancel()
 		for {
 			cmd := exec.CommandContext(ctx, "bashy", "kb", "context", "--help")
+			cmd.WaitDelay = 10 * time.Second
 			// The genie fixture does not pass these cache overrides to its Bashy child. Join that child's cache, not the
 			// invoking user's potentially different cache.
 			for _, entry := range os.Environ() {
