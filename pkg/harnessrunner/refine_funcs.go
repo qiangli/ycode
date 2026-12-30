@@ -128,7 +128,7 @@ func compileFuncCall(summary *funcSummary, argv []string, intent *Intent, funcs 
 	}
 	if summary.compiled == nil {
 		summary.compiling = true
-		body := &Intent{Complete: true, Cwd: intent.Cwd, cursor: intent.effectiveCwd()}
+		body := &Intent{Complete: true, Cwd: intent.Cwd, cursor: intent.effectiveCwd(), mounted: intent.mounted}
 		walkCompile(summary.body, body, funcs)
 		summary.compiling = false
 		summary.compiled = body

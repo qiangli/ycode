@@ -99,6 +99,7 @@ func compileIntent(req Request, secretKey []byte) (Intent, error) {
 	if req.Limits.StdinBytes > 0 {
 		intent.Effects = append(intent.Effects, Effect{Kind: atlas.EffWrite, Scope: "process", Target: "stdin", Source: "interactive-input", Certainty: "maximum"})
 	}
+	intent.mounted = mayMount(req.Command)
 	if req.Command.Script != "" {
 		intent.ScriptDigest = digestBytes([]byte(req.Command.Script))
 		if err := compileScript(req.Command.Script, &intent); err != nil {

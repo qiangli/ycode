@@ -151,6 +151,10 @@ type Intent struct {
 	// cursor is the compile-time working directory after a static `cd`;
 	// it is never serialized or digested.
 	cursor string
+
+	// mounted says that a mount table may give /c/x another meaning than the
+	// drive C (Windows). Never serialized or digested either.
+	mounted bool
 }
 
 type EnvironmentFact struct {
